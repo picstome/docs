@@ -100,6 +100,44 @@ A completed booking payment or a paid payment link creates its own draft invoice
 
 A booking deposit is special: the draft covers the **full booking total** and keeps the remaining balance as pending on the same invoice. When the balance is paid, it is linked to that invoice and the pending amount disappears. A booking paid in full starts as a paid invoice.
 
+### One booking, one invoice
+
+A booking never produces two invoices. The deposit and the balance are two payments on the **same** document.
+
+The invoice is created as a draft every time, whatever the settings say. What changes is whether it is issued straight away. In *Bookings → Settings*, **Issue the invoice automatically when the payment is collected** decides that:
+
+| The setting | Client fiscal data | What happens |
+| --- | --- | --- |
+| Off | Any | You get a **draft** and issue it yourself when you review it. |
+| On | Complete | The invoice is **issued** the moment the payment is collected. |
+| On | Missing | The invoice becomes **simplified** and is issued too, as long as the amount is under the legal limit. |
+
+The last row surprises people: a client who does not ask for an invoice and leaves the fiscal data empty still gets a numbered document, because a simplified invoice does not identify the recipient. That is legal for a sale to a private individual under the limit, but it means no tax ID appears on it. Above that limit the invoice stays a draft.
+
+If your own fiscal data is incomplete, nothing is issued: the app leaves the invoice as a draft until you fill it in.
+
+## When you get paid outside Picstome
+
+A payment can arrive without a bank record in the app: cash, a transfer, a Bizum you confirm by hand. That is what **Mark as paid** is for, and it is not the same as a payment.
+
+- **Paid** is what the invoice counts as collected. Pressing *Mark as paid* sets it to the full total.
+- **Payments** are what actually came through the app. A deposit paid by card appears here.
+- **Pending** is the difference between the total and the paid amount. Marking the invoice as paid takes it to zero.
+
+When both exist, the invoice page tells you where the money came from:
+
+```
+Paid amount                                  300,00 EUR
+Pending                                        0,00 EUR
+Session exteriores · 1 feb 2027 · Deposit      60,00 EUR  2026-12-01
+Collected outside the app                     240,00 EUR
+Marked as paid on 1 December 2026
+```
+
+The **Collected outside the app** line is the part that no payment row explains: a 60 € deposit in the app plus 240 € you collected by hand. Without it, a paid amount of 300 € above a single 60 € payment looks like a bug.
+
+You can undo the mark with the same button (**Mark as pending**) while the payments do not cover the total. Once the payments really settle the invoice, it stays paid on its own.
+
 ## Monthly limit
 
 The free plan includes one invoice per month. Drafts count when they are issued, so a month with only drafts consumes nothing.
