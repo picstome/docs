@@ -1,0 +1,80 @@
+---
+title: "Reservas online"
+description: "Cómo reserva un cliente una sesión, cómo funcionan la señal y la factura y qué pasa después de pagar."
+help:
+  section: bookings
+  summary: Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal o el pago completo con los datos de factura antes del checkout.
+  appRoutes: [bookings, bookings.settings, handle.book]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="bookings"
+  summary="Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal o el pago completo con los datos de factura antes del checkout."
+  routes={['bookings', 'bookings.settings', 'handle.book']}
+/>
+
+import screenshot from '@assets/screens/bookings-es.webp';
+import Screenshot from '@components/Screenshot.astro';
+import publicPage from '@assets/screens/bookings-public-es.webp';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="Los ajustes de reservas con los productos de sesión, sus precios y sus señales" caption="Los productos definen qué puede reservar el cliente, cuánto dura la sesión y cuánto es la señal." />
+{/* media:end */}
+
+## Cómo reserva un cliente
+
+La página de reservas es pública: el cliente no necesita cuenta.
+
+<Steps>
+
+1. **Elige la sesión.** La página muestra los productos activos con su duración y su precio.
+
+2. **Elige fecha y hora.** Solo se ofrecen las horas dentro de tu disponibilidad y fuera de las sesiones que ya tienes.
+
+3. **Deja sus datos.** Nombre, email y, si lo pides, teléfono. Aquí también puede marcar **¿Necesitas factura?** e introducir los datos fiscales antes de pagar.
+
+4. **Paga la señal o el importe completo.** Tarjeta con Stripe, o Bizum si lo tienes activado.
+
+</Steps>
+
+<Screenshot src={publicPage} alt="La página pública de reservas en el paso de datos con la opción de factura desplegada y el selector de país" caption="Los datos de factura se piden antes del paso de pago, no después." />
+
+## Antes de compartir el enlace
+
+Abre **Reservas → Ajustes** y revisa:
+
+- **Productos.** Nombre, duración, precio, señal y si el producto está activo.
+- **Disponibilidad.** Las franjas semanales que puede ofrecer la página.
+- **Pagos.** Tarjeta con Stripe, Bizum o ambos.
+- **Política de cancelación.** Si la añades, el cliente tiene que aceptarla antes de reservar.
+
+La página usa la misma disponibilidad que la agenda: un bloqueo manual o una sesión existente quitan la hora para todo el mundo.
+
+## Señal y pago completo
+
+Puedes pedir el importe completo o una señal. Cuando el cliente paga una señal, la factura en borrador cubre el **total de la reserva** y deja el resto como pendiente. Cuando se paga el saldo, se enlaza con la misma factura y el pendiente desaparece.
+
+El email de confirmación llega al cliente y a ti, con los datos de la sesión, los enlaces de calendario y la factura si existe. La copia del cliente indica qué se ha pagado y qué queda pendiente.
+
+## Datos de factura antes de pagar
+
+La casilla de factura es opcional. Si el cliente la marca, la app pide nombre fiscal, NIF, dirección, ciudad, código postal y país. El país es una lista buscable, no un código de dos letras.
+
+Esos datos se copian a la ficha del cliente y se usan en la factura en borrador. Si el cliente no pide factura, la reserva funciona igual y la factura se puede completar después desde su ficha.
+
+## Después de la reserva
+
+La sesión aparece en **Reservas** y bloquea su hora. El cliente recibe la confirmación y el archivo de calendario; tú recibes el mismo resumen con un enlace a la agenda y, cuando existe, a la factura.
+
+## Límite mensual
+
+El plan gratuito incluye una reserva pública al mes. Cuando se alcanza el límite, la página de reservas explica que las reservas están en pausa y muestra el límite mensual en lugar de devolver un 404. Las reservas manuales creadas desde la agenda no consumen esa cuota pública.
+
+## Relacionado
+
+- [Reservas desde la agenda](/es/bookings/manual/)
+- [Enlaces de pago](/es/money/payment-links/)
+- [Facturas en resumen](/es/money/invoices/)

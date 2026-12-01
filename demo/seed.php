@@ -26,7 +26,9 @@
  * demo rows in the database and the objects in the S3 bucket.
  */
 
+use App\Models\AvailabilityWindow;
 use App\Models\BioLink;
+use App\Models\BookingSetting;
 use App\Models\Contract;
 use App\Models\ContractTemplate;
 use App\Models\Customer;
@@ -36,6 +38,7 @@ use App\Models\InvoiceSetting;
 use App\Models\Photo;
 use App\Models\PhotoComment;
 use App\Models\Payment;
+use App\Models\Product;
 use App\Models\Photoshoot;
 use App\Models\Team;
 use App\Models\User;
@@ -600,6 +603,66 @@ $state['invoices'] = [
 ];
 
 echo "✅ Facturas: borrador y emitida ({$issued->full_number})\n";
+
+/* ---------------------------------------------------------------------------
+ * Bookings and payment links
+ * ------------------------------------------------------------------------ */
+
+$team->forceFill([
+    'bizum_enabled' => true,
+    'bizum_phone' => '+34 600 123 123',
+    'bizum_instructions' => 'Envía el Bizum indicando la referencia y avísame por WhatsApp.',
+    'phone_required' => false,
+])->save();
+
+BookingSetting::forTeam($team)->update([
+    'timezone' => 'Europe/Madrid',
+    'min_notice_hours' => 0,
+    'slot_step_minutes' => 30,
+    'buffer_minutes' => 15,
+    'card_enabled' => true,
+    'cancellation_policy' => 'Puedes cambiar la fecha hasta 48 horas antes. La señal no es reembolsable.',
+]);
+
+$product = Product::query()->updateOrCreate(
+    ['team_id' => $team->id, 'name' => 'Sesión de retrato'],
+    [
+        'ulid' => (string) Str::ulid(),
+        'description' => 'Una hora de sesión en estudio o exterior, con diez fotos editadas.',
+        'duration_minutes' => 60,
+        'price' => 18000,
+        'currency' => 'EUR',
+        'deposit_type' => 'fixed',
+        'deposit_value' => 5000,
+        'is_active' => true,
+        'sort_order' => 1,
+    ],
+);
+
+Product::query()
+    ->where('team_id', $team->id)
+    ->where('name', '!=', $product->name)
+    ->update(['is_active' => false]);
+
+AvailabilityWindow::query()->where('team_id', $team->id)->delete();
+
+foreach ([2, 3, 4, 5] as $weekday) {
+    AvailabilityWindow::create([
+        'team_id' => $team->id,
+        'weekday' => $weekday,
+        'start_time' => '09:00:00',
+        'end_time' => '18:00:00',
+    ]);
+}
+
+$state['booking'] = [
+    'product_ulid' => $product->ulid,
+    'product_name' => $product->name,
+    'public_url' => '/@'.$team->handle.'/book/'.$product->ulid,
+    'pay_url' => '/@'.$team->handle.'/pay/180/Sesión de retrato',
+];
+
+echo "✅ Reservas: {$product->name} y disponibilidad de martes a viernes\n";
 
 $statePath = __DIR__.'/state.json';
 file_put_contents($statePath, json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));

@@ -1,0 +1,55 @@
+---
+title: "Bookings from the agenda"
+description: "Create a booking for a client who called or came in, and record the deposit or the full payment at the same time."
+help:
+  section: bookings.manual
+  summary: Manual bookings are for clients who book by phone, email or in person. You can record whether the session is unpaid, has a deposit or is fully paid.
+  appRoutes: [bookings]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="bookings.manual"
+  summary="Manual bookings are for clients who book by phone, email or in person. You can record whether the session is unpaid, has a deposit or is fully paid."
+  routes={['bookings']}
+/>
+
+import screenshot from '@assets/screens/bookings-manual.webp';
+import Screenshot from '@components/Screenshot.astro';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="The new booking dialog with the product, the client fields and the payment status set to deposit" caption="A manual booking can record the money you already received, not only the session." />
+{/* media:end */}
+
+## When to use it
+
+Use **New booking** in the agenda when the client booked by phone, WhatsApp or in person. The booking is confirmed immediately because you are entering it; the client does not have to pay on the public page.
+
+<Steps>
+
+1. **Session and time.** Choose the product, the date and an available start time.
+
+2. **Client.** Search an existing customer by name or email, or fill the fields and let Picstome create the record.
+
+3. **Payment.** Choose **Not paid yet**, **Deposit paid** or **Fully paid**. For a deposit, enter the amount you actually received; it cannot be higher than the booking total.
+
+4. **Create the booking.** The session appears in the agenda and the confirmation emails go to the client and to you.
+
+</Steps>
+
+## What the emails say
+
+The client and photographer copies use the payment you recorded:
+
+- **Not paid yet:** the total appears as pending and there is no "Paid now" line.
+- **Deposit paid:** the deposit appears as paid and the rest as pending.
+- **Fully paid:** the total appears as paid.
+
+A recorded payment also creates the invoice, so the photographer's email can link to it directly.
+
+## Related
+
+- [Online bookings](/bookings/)
+- [Invoices in a nutshell](/money/invoices/)

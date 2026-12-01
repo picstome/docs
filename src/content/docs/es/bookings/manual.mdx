@@ -1,0 +1,55 @@
+---
+title: "Reservas desde la agenda"
+description: "Crea una reserva para un cliente que llamó o vino en persona y registra la señal o el pago completo en el mismo paso."
+help:
+  section: bookings.manual
+  summary: Las reservas manuales son para clientes que reservan por teléfono, email o en persona. Puedes registrar si está sin pagar, con señal o pagada completa.
+  appRoutes: [bookings]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="bookings.manual"
+  summary="Las reservas manuales son para clientes que reservan por teléfono, email o en persona. Puedes registrar si está sin pagar, con señal o pagada completa."
+  routes={['bookings']}
+/>
+
+import screenshot from '@assets/screens/bookings-manual-es.webp';
+import Screenshot from '@components/Screenshot.astro';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="El diálogo de nueva reserva con el producto, los datos del cliente y el estado de pago en señal" caption="Una reserva manual puede registrar el dinero que ya has cobrado, no solo la sesión." />
+{/* media:end */}
+
+## Cuándo usarla
+
+Usa **Nueva reserva** en la agenda cuando el cliente haya reservado por teléfono, WhatsApp o en persona. La reserva se confirma al momento porque la estás creando tú; el cliente no tiene que pagar en la página pública.
+
+<Steps>
+
+1. **Sesión y hora.** Elige el producto, la fecha y una hora de inicio disponible.
+
+2. **Cliente.** Busca una ficha por nombre o email, o rellena los campos y deja que Picstome cree el registro.
+
+3. **Pago.** Elige **Sin pagar**, **Señal pagada** o **Pagado completo**. Para una señal, introduce el importe que has recibido; no puede superar el total de la reserva.
+
+4. **Crear la reserva.** La sesión aparece en la agenda y los emails de confirmación salen para el cliente y para ti.
+
+</Steps>
+
+## Qué dicen los emails
+
+Las copias del cliente y del fotógrafo usan el pago que has registrado:
+
+- **Sin pagar:** el total aparece como pendiente y no hay línea de "Pagado ahora".
+- **Señal pagada:** la señal aparece como pagada y el resto como pendiente.
+- **Pagado completo:** el total aparece como pagado.
+
+Un pago registrado también crea la factura, así que el email del fotógrafo puede enlazarla directamente.
+
+## Relacionado
+
+- [Reservas online](/es/bookings/)
+- [Facturas en resumen](/es/money/invoices/)
