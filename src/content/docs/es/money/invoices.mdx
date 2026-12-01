@@ -100,6 +100,44 @@ Un pago de reserva completado o un enlace de pago cobrado crea su propia factura
 
 La señal de una reserva es especial: el borrador cubre el **total de la reserva** y deja el saldo restante como pendiente en la misma factura. Cuando se paga el saldo, se enlaza con esa factura y el pendiente desaparece. Una reserva pagada completa nace como factura pagada.
 
+### Una reserva, una factura
+
+Una reserva nunca genera dos facturas. La señal y el saldo son dos pagos del **mismo** documento.
+
+La factura se crea siempre como borrador, diga lo que diga el ajuste. Lo que cambia es si se emite en el momento. En *Reservas → Ajustes*, **Emitir la factura automáticamente al cobrar** decide eso:
+
+| El ajuste | Datos fiscales del cliente | Qué pasa |
+| --- | --- | --- |
+| Desactivado | Cualquiera | Recibes un **borrador** y lo emites tú al revisarlo. |
+| Activado | Completos | La factura se **emite** al cobrar el pago. |
+| Activado | Faltan | La factura sale **simplificada** y también se emite, siempre que el importe esté por debajo del límite legal. |
+
+La última fila sorprende: un cliente que no pide factura y deja los datos fiscales vacíos acaba con un documento numerado, porque una factura simplificada no identifica al destinatario. Es legal en una venta a un particular por debajo del límite, pero significa que en ella no aparece ningún NIF. Por encima de ese límite la factura se queda en borrador.
+
+Si tus propios datos fiscales están incompletos no se emite nada: la app deja la factura en borrador hasta que los completes.
+
+## Cuando cobras fuera de Picstome
+
+Un cobro puede llegar sin registro bancario en la app: efectivo, una transferencia, un Bizum que confirmas a mano. Para eso está **Marcar como pagada**, que no es lo mismo que un pago.
+
+- **Pagado** es lo que la factura da por cobrado. Al pulsar *Marcar como pagada* pasa al total completo.
+- **Pagos** es lo que entró de verdad por la app. Una señal pagada con tarjeta aparece aquí.
+- **Pendiente** es la diferencia entre el total y lo pagado. Al marcar la factura como pagada baja a cero.
+
+Cuando existen los dos, la página de la factura te dice de dónde salió el dinero:
+
+```
+Pagado                                        300,00 EUR
+Pendiente                                       0,00 EUR
+Sesion exteriores · 1 feb 2027 · Señal         60,00 EUR  2026-12-01
+Cobrado fuera de la app                       240,00 EUR
+Marcada como pagada el 1 de diciembre de 2026
+```
+
+La línea **Cobrado fuera de la app** es la parte que ningún pago explica: 60 € de señal en la app más 240 € que cobraste a mano. Sin ella, un importe pagado de 300 € sobre un único pago de 60 € parece un error.
+
+Puedes deshacer la marca con el mismo botón (**Marcar como pendiente**) mientras los pagos no cubran el total. Cuando los pagos cubren la factura de verdad, se queda pagada por sí sola.
+
 ## Límite mensual
 
 El plan gratuito incluye una factura al mes. Los borradores cuentan al emitirse, así que un mes solo con borradores no consume nada.
