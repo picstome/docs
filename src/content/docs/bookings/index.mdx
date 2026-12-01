@@ -1,0 +1,80 @@
+---
+title: "Online bookings"
+description: "How clients book a session, how deposits and invoices work, and what happens after they pay."
+help:
+  section: bookings
+  summary: Share a booking page, let the client choose a session and time, and collect a deposit or the full payment with the invoice details before checkout.
+  appRoutes: [bookings, bookings.settings, handle.book]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="bookings"
+  summary="Share a booking page, let the client choose a session and time, and collect a deposit or the full payment with the invoice details before checkout."
+  routes={['bookings', 'bookings.settings', 'handle.book']}
+/>
+
+import screenshot from '@assets/screens/bookings.webp';
+import Screenshot from '@components/Screenshot.astro';
+import publicPage from '@assets/screens/bookings-public.webp';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="The booking settings with the session products, their prices and their deposits" caption="Products define what the client can book, how long the session lasts and how much the deposit is." />
+{/* media:end */}
+
+## How a client books
+
+The booking page is public: the client does not need an account.
+
+<Steps>
+
+1. **Choose the session.** The page lists the active products with their duration and price.
+
+2. **Choose a date and a time.** Only the slots inside your availability and outside your existing sessions are offered.
+
+3. **Leave their details.** Name, email and, if you require it, phone. This is also where they can tick **Do you need an invoice?** and enter the fiscal data before paying.
+
+4. **Pay the deposit or the full amount.** Card through Stripe, or Bizum when you have it enabled.
+
+</Steps>
+
+<Screenshot src={publicPage} alt="The public booking page at the details step with the invoice option expanded and the country selector" caption="The invoice details are collected before the payment step, not after." />
+
+## Before sharing the link
+
+Open **Bookings → Settings** and check:
+
+- **Products.** Name, duration, price, deposit and whether the product is active.
+- **Availability.** The weekly windows the booking page can offer.
+- **Payments.** Card through Stripe, Bizum, or both.
+- **Cancellation policy.** When you add one, the client has to accept it before booking.
+
+The booking page follows the same live availability as the agenda: a manual block or an existing session removes the slot for everyone.
+
+## Deposit and full payment
+
+You can ask for the full amount or for a deposit. When the client pays a deposit, the draft invoice covers the **full booking total** and leaves the rest as pending. When the balance is paid, it is linked to the same invoice and the pending amount disappears.
+
+The confirmation email goes to the client and to you, with the session details, the calendar links and the invoice when one exists. The client copy says what was paid and what is still pending.
+
+## Invoice details before paying
+
+The invoice checkbox is optional. If the client ticks it, the app asks for the legal name, tax ID, address, city, postal code and country. The country field is a searchable list, not a two-letter code.
+
+Those details are copied to the client record and used for the draft invoice. If the client does not ask for an invoice, the booking still works and the invoice can be completed later from the client record.
+
+## After the booking
+
+The session appears in **Bookings** and blocks its slot. The client receives the confirmation and the calendar file; you receive the same summary with a link to the agenda and, when there is one, to the invoice.
+
+## Monthly limit
+
+The free plan includes one public booking per month. When the limit is reached, the booking page explains that bookings are paused and shows the monthly limit instead of returning a 404. Manual bookings created from the agenda do not consume that public booking allowance.
+
+## Related
+
+- [Bookings from the agenda](/bookings/manual/)
+- [Payment links](/money/payment-links/)
+- [Invoices in a nutshell](/money/invoices/)

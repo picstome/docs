@@ -1,0 +1,66 @@
+---
+title: "Payment links"
+description: "Request a one-off payment with a shareable link, with card, Bizum and invoice details before checkout."
+help:
+  section: money.payment-links
+  summary: A payment link is a public page with an amount and a note. The client can pay by card or Bizum and enter invoice details before paying.
+  appRoutes: [payments, handle.pay]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="money.payment-links"
+  summary="A payment link is a public page with an amount and a note. The client can pay by card or Bizum and enter invoice details before paying."
+  routes={['payments', 'handle.pay']}
+/>
+
+import screenshot from '@assets/screens/money-payment-links.webp';
+import Screenshot from '@components/Screenshot.astro';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="A payment link page with the amount, the invoice details expanded and the Bizum button" caption="The link carries the amount and the note; the client chooses how to pay and whether they need an invoice." />
+{/* media:end */}
+
+## Create a link
+
+From **Payments**, enter an amount and a note, then copy the link. It looks like:
+
+```
+/@yourhandle/pay/180/Sesión de retrato
+```
+
+You can send it by email, WhatsApp or any message. The client does not need a Picstome account.
+
+## What the client sees
+
+<Steps>
+
+1. **The amount and the note.** What you asked for, without exposing your billing details.
+
+2. **Invoice, if they need one.** The checkbox reveals the legal name, tax ID, address, city and country. The country list is searchable.
+
+3. **Card or Bizum.** Card goes to Stripe Checkout. Bizum shows your phone and a reference; you confirm the transfer from **Payments**.
+
+</Steps>
+
+When the payment completes, Picstome records the payment, creates the draft invoice and sends the confirmation. If the link carries a session date and time, it also creates the booking in the agenda and blocks the slot.
+
+## Invoice details
+
+The invoice fields are optional. When the client fills them, they are copied to the customer record and used for the draft invoice. A payment link without invoice data still produces an invoice; it can be completed later from the client record.
+
+## The payment button on your profile
+
+The **Pay** button on your public profile uses the same flow. The modal only asks for the amount and the note, then redirects to the payment page, where the client chooses card or Bizum and enters invoice details. In production the client ends on Stripe; in local fake-payments mode the payment is simulated.
+
+## Monthly limit
+
+The free plan includes one completed payment per month. When the limit is reached, the payment page explains the monthly limit instead of showing a generic error. Pending Bizum requests count while they wait; an abandoned checkout does not.
+
+## Related
+
+- [Getting paid with Stripe](/money/stripe/)
+- [Invoices in a nutshell](/money/invoices/)
+- [Public profile](/brand/public-profile/)

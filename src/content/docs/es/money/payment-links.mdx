@@ -1,0 +1,66 @@
+---
+title: "Enlaces de pago"
+description: "Solicita un pago puntual con un enlace compartible, con tarjeta, Bizum y datos de factura antes del checkout."
+help:
+  section: money.payment-links
+  summary: Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta o Bizum e introducir los datos de factura antes de pagar.
+  appRoutes: [payments, handle.pay]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+<HelpMeta
+  section="money.payment-links"
+  summary="Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta o Bizum e introducir los datos de factura antes de pagar."
+  routes={['payments', 'handle.pay']}
+/>
+
+import screenshot from '@assets/screens/money-payment-links-es.webp';
+import Screenshot from '@components/Screenshot.astro';
+
+{/* media:start */}
+<Screenshot src={screenshot} alt="Una página de enlace de pago con el importe, los datos de factura desplegados y el botón de Bizum" caption="El enlace lleva el importe y la nota; el cliente elige cómo pagar y si necesita factura." />
+{/* media:end */}
+
+## Crear un enlace
+
+Desde **Pagos**, introduce un importe y una nota, y copia el enlace. Tiene esta forma:
+
+```
+/@tuusuario/pay/180/Sesión de retrato
+```
+
+Puedes enviarlo por email, WhatsApp o cualquier mensaje. El cliente no necesita cuenta en Picstome.
+
+## Qué ve el cliente
+
+<Steps>
+
+1. **El importe y la nota.** Lo que has pedido, sin enseñar tus datos de facturación.
+
+2. **Factura, si la necesita.** La casilla muestra nombre fiscal, NIF, dirección, ciudad y país. La lista de países es buscable.
+
+3. **Tarjeta o Bizum.** La tarjeta va a Stripe Checkout. Bizum muestra tu teléfono y una referencia; tú confirmas la transferencia desde **Pagos**.
+
+</Steps>
+
+Cuando el pago termina, Picstome registra el pago, crea la factura en borrador y envía la confirmación. Si el enlace lleva fecha y hora de sesión, también crea la reserva en la agenda y bloquea la hora.
+
+## Datos de factura
+
+Los campos de factura son opcionales. Cuando el cliente los rellena, se copian a su ficha y se usan en la factura en borrador. Un enlace sin datos de factura también genera factura; se puede completar después desde la ficha del cliente.
+
+## El botón de pago del perfil
+
+El botón **Pagar** de tu perfil público usa el mismo flujo. El modal solo pide importe y nota, y luego redirige a la página de pago, donde el cliente elige tarjeta o Bizum e introduce los datos de factura. En producción termina en Stripe; en el modo local de pagos simulados, el pago se simula.
+
+## Límite mensual
+
+El plan gratuito incluye un pago completado al mes. Cuando se alcanza el límite, la página de pago explica el límite mensual en lugar de mostrar un error genérico. Las solicitudes de Bizum pendientes cuentan mientras esperan; un checkout abandonado no.
+
+## Relacionado
+
+- [Cobrar con Stripe](/es/money/stripe/)
+- [Facturas en resumen](/es/money/invoices/)
+- [Perfil público](/es/brand/public-profile/)

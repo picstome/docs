@@ -135,11 +135,20 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Bookings',
+          translations: { 'es-ES': 'Reservas' },
+          items: [
+            { label: 'Online bookings', translations: { 'es-ES': 'Reservas online' }, slug: 'bookings' },
+            { label: 'Bookings from the agenda', translations: { 'es-ES': 'Reservas desde la agenda' }, slug: 'bookings/manual' },
+          ],
+        },
+        {
           label: 'Invoices and payments',
           translations: { 'es-ES': 'Facturas y pagos' },
           items: [
             { label: 'Invoices in a nutshell', translations: { 'es-ES': 'Facturas en resumen' }, slug: 'money/invoices' },
             { label: 'VAT, exemptions and corrective invoices', translations: { 'es-ES': 'IVA, exenciones y rectificativas' }, slug: 'money/vat' },
+            { label: 'Payment links', translations: { 'es-ES': 'Enlaces de pago' }, slug: 'money/payment-links' },
             { label: 'Getting paid with Stripe', translations: { 'es-ES': 'Cobrar con Stripe' }, slug: 'money/stripe' },
           ],
         },

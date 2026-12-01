@@ -67,6 +67,9 @@ const log = (message) => process.stdout.write(`${message}\n`);
  * - `file` overrides the output name for a second shot of the same article.
  * - `detail` names a selector that is cropped around, stored as `{slug}.detail`.
  * - `wait` is the settle time for Livewire.
+ * - `bookingFlow` walks the public booking page to the details step.
+ * - `checkInvoice` ticks the invoice checkbox on a public payment page.
+ * - `manualPayment` records a deposit in the manual-booking modal.
  */
 const SECTIONS = [
   // --- Getting started -----------------------------------------------------
@@ -120,6 +123,27 @@ const SECTIONS = [
   { article: 'business/clients', path: '/customers', wait: 1200 },
   { article: 'business/contracts', path: '/contracts', wait: 1200 },
 
+  // --- Bookings ------------------------------------------------------------
+  { article: 'bookings', path: '/bookings/settings?tab=products', wait: 1600 },
+  {
+    article: 'bookings',
+    file: 'bookings-public',
+    path: '/@{handle}/book/{booking_product}',
+    wait: 1800,
+    client: true,
+    bookingFlow: true,
+    checkInvoice: true,
+  },
+  {
+    article: 'bookings/manual',
+    path: '/bookings',
+    wait: 1600,
+    height: 1400,
+    open: { name: /new booking|nueva reserva/i },
+    waitAfter: 1400,
+    manualPayment: true,
+  },
+
   // --- Money ---------------------------------------------------------------
   { article: 'money/invoices', path: '/invoices', wait: 1200 },
   {
@@ -142,6 +166,13 @@ const SECTIONS = [
   },
   { article: 'money/vat', path: '/invoices/settings', wait: 1600 },
   { article: 'money/stripe', path: '/payments', wait: 1400 },
+  {
+    article: 'money/payment-links',
+    path: '/@{handle}/pay/180/Sesión de retrato',
+    wait: 1800,
+    client: true,
+    checkInvoice: true,
+  },
 
   // --- Brand ---------------------------------------------------------------
   { article: 'brand/public-profile', path: '/public-profile', wait: 1400, height: 1600, crop: 'main section' },
@@ -407,7 +438,8 @@ async function capture(page, section, locale, gallery) {
     .replace('{photo}', gallery.photo ?? '')
     .replace('{handle}', studio.handle ?? '')
     .replace('{draft_invoice}', invoices.draft?.ulid ?? '')
-    .replace('{issued_invoice}', invoices.issued?.ulid ?? '');
+    .replace('{issued_invoice}', invoices.issued?.ulid ?? '')
+    .replace('{booking_product}', state?.booking?.product_ulid ?? '');
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(section.wait ?? 1600);
 
@@ -435,6 +467,34 @@ async function capture(page, section, locale, gallery) {
     await page.waitForTimeout(click.wait ?? 1400);
   }
 
+  if (section.bookingFlow) {
+    const day = page.locator('button[wire\\:click^="selectDate"]:not([disabled])').first();
+
+    if (await day.count()) {
+      await day.click().catch(() => {});
+      await page.waitForTimeout(800);
+
+      const slot = page.getByRole('button', { name: /^\d{2}:\d{2}$/ }).first();
+
+      if (await slot.count()) {
+        await slot.click().catch(() => {});
+        await page.waitForTimeout(400);
+      }
+    }
+
+    await clickIfPresent(page, /continue|continuar/i);
+    await page.waitForTimeout(900);
+  }
+
+  if (section.checkInvoice) {
+    const checkbox = page.locator('input[type="checkbox"]').first();
+
+    if (await checkbox.count()) {
+      await checkbox.check({ force: true }).catch(() => {});
+      await page.waitForTimeout(800);
+    }
+  }
+
   if (section.client) {
     await page.mouse.move(2, 2);
     await page.waitForTimeout(250);
@@ -457,9 +517,33 @@ async function capture(page, section, locale, gallery) {
     await page.waitForTimeout(section.waitAfter ?? 1400);
   }
 
+  if (section.manualPayment) {
+    const payment = page.locator('select').nth(2);
+
+    if (await payment.count()) {
+      await payment.evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});
+      await payment.selectOption('deposit').catch(() => {});
+      await page.waitForTimeout(700);
+    }
+
+    const amount = page.locator('input#manualForm\\.amount_paid').first();
+
+    if (await amount.count()) {
+      await amount.evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});
+      await amount.fill('50').catch(() => {});
+      await page.waitForTimeout(300);
+    }
+  }
+
   // Never leave a tooltip open from the previous click.
   await page.mouse.move(2, 2);
   await page.waitForTimeout(250);
+
+  if (section.manualPayment) {
+    await page.screenshot({ path: file, type: 'webp', quality: 90 });
+    log(`  ${locale}: ${file.replace(ROOT + '/', '')}`);
+    return;
+  }
 
   if (section.openShare || section.open) {
     // A dialog is open: crop to it so the article shows exactly the switches

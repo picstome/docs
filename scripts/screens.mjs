@@ -206,6 +206,36 @@ const MEDIA = {
       caption: 'La app enseña qué equipo y qué ajustes usas de verdad, no los que crees que usas.',
     },
   },
+  bookings: {
+    en: {
+      alt: 'The booking settings with the session products, their prices and their deposits',
+      caption: 'Products define what the client can book, how long the session lasts and how much the deposit is.',
+    },
+    es: {
+      alt: 'Los ajustes de reservas con los productos de sesión, sus precios y sus señales',
+      caption: 'Los productos definen qué puede reservar el cliente, cuánto dura la sesión y cuánto es la señal.',
+    },
+  },
+  'bookings/manual': {
+    en: {
+      alt: 'The new booking dialog with the product, the client fields and the payment status set to deposit',
+      caption: 'A manual booking can record the money you already received, not only the session.',
+    },
+    es: {
+      alt: 'El diálogo de nueva reserva con el producto, los datos del cliente y el estado de pago en señal',
+      caption: 'Una reserva manual puede registrar el dinero que ya has cobrado, no solo la sesión.',
+    },
+  },
+  'money/payment-links': {
+    en: {
+      alt: 'A payment link page with the amount, the invoice details expanded and the Bizum button',
+      caption: 'The link carries the amount and the note; the client chooses how to pay and whether they need an invoice.',
+    },
+    es: {
+      alt: 'Una página de enlace de pago con el importe, los datos de factura desplegados y el botón de Bizum',
+      caption: 'El enlace lleva el importe y la nota; el cliente elige cómo pagar y si necesita factura.',
+    },
+  },
   'business/clients': {
     en: {
       alt: 'The Customers list with three client records',

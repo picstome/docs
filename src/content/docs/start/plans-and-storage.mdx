@@ -34,6 +34,7 @@ The plan only changes capacity:
 | Invoices per month | 1 | Unlimited | Unlimited |
 | Contracts per month | 1 | Unlimited | Unlimited |
 | Payments per month | 1 | Unlimited | Unlimited |
+| Public bookings per month | 1 | Unlimited | Unlimited |
 | Private galleries expire | 1 year after creation | Never | 1 year after creation |
 | Public galleries (portfolio) expire | Never | Never | Never |
 | White label (`Powered by Picstome`) | No | Yes | Yes |
@@ -56,9 +57,9 @@ Subscribing removes the expiration date from that moment: galleries already crea
 
 ## The monthly limits
 
-The free plan includes one invoice, one contract and one payment per month. The counters reset with the calendar month.
+The free plan includes one invoice, one contract, one completed payment and one public booking per month. The counters reset with the calendar month.
 
-Only **completed** payments count. If a client opens a payment page and abandons it, nothing is consumed. When a limit is reached, the button is disabled for you and the client sees a neutral message, never your billing state.
+Only **completed** payments count for the payment limit. If a client opens a payment page and abandons it, nothing is consumed. Public bookings have their own counter; manual bookings from the agenda do not consume it. When a limit is reached, the payment or booking page explains the monthly limit instead of showing a generic error, and never exposes storage, revenue or subscription details.
 
 ## Upgrading and downgrading
 
