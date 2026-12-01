@@ -1,9 +1,9 @@
 ---
 title: "Enlaces de pago"
-description: "Solicita un pago puntual con un enlace compartible, con tarjeta, Bizum y datos de factura antes del checkout."
+description: "Solicita un pago puntual con un enlace compartible, con tarjeta, Bizum, transferencia y datos de factura antes del checkout."
 help:
   section: money.payment-links
-  summary: Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta o Bizum e introducir los datos de factura antes de pagar.
+  summary: Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta, Bizum o transferencia e introducir los datos de factura antes de pagar.
   appRoutes: [payments, handle.pay]
 ---
 
@@ -12,7 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <HelpMeta
   section="money.payment-links"
-  summary="Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta o Bizum e introducir los datos de factura antes de pagar."
+  summary="Un enlace de pago es una página pública con un importe y una nota. El cliente puede pagar con tarjeta, Bizum o transferencia e introducir los datos de factura antes de pagar."
   routes={['payments', 'handle.pay']}
 />
 
@@ -41,7 +41,7 @@ Puedes enviarlo por email, WhatsApp o cualquier mensaje. El cliente no necesita 
 
 2. **Factura, si la necesita.** La casilla muestra nombre fiscal, NIF, dirección, ciudad y país. La lista de países es buscable.
 
-3. **Tarjeta o Bizum.** La tarjeta va a Stripe Checkout. Bizum muestra tu teléfono y una referencia; tú confirmas la transferencia desde **Pagos**.
+3. **Tarjeta, Bizum o transferencia.** La tarjeta va a Stripe Checkout. Los dos métodos manuales muestran lo que el cliente necesita para enviar el dinero —tu teléfono de Bizum, o el titular y el número de cuenta— más una referencia. Tú lo confirmas desde **Pagos** cuando llega el dinero.
 
 </Steps>
 
@@ -53,11 +53,22 @@ Los campos de factura son opcionales. Cuando el cliente los rellena, se copian a
 
 ## El botón de pago del perfil
 
-El botón **Pagar** de tu perfil público usa el mismo flujo. El modal solo pide importe y nota, y luego redirige a la página de pago, donde el cliente elige tarjeta o Bizum e introduce los datos de factura. En producción termina en Stripe; en el modo local de pagos simulados, el pago se simula.
+El botón **Pagar** de tu perfil público usa el mismo flujo. El modal solo pide importe y nota, y luego redirige a la página de pago, donde el cliente elige tarjeta, Bizum o transferencia e introduce los datos de factura. En producción termina en Stripe; en el modo local de pagos simulados, el pago se simula.
+
+## Pagos manuales
+
+Bizum y transferencia funcionan igual: el cliente envía el dinero fuera de la app y tú lo confirmas a mano. Se configuran una vez en **Ajustes de pago** o en **Reservas → Ajustes → Pagos**; ambas pantallas editan la misma configuración del equipo, compartida con las reservas.
+
+- **Bizum** necesita un teléfono. El cliente envía ahí el importe.
+- **Transferencia** necesita el titular y el número de cuenta, más instrucciones opcionales.
+
+El número de cuenta es texto libre a propósito. No lo validamos, porque los fotógrafos fuera de la UE necesitan escribir una cuenta local y no un IBAN europeo. La página lo muestra con un botón de copiar, así el cliente transfiere exactamente lo que escribiste: revísalo bien al guardar.
+
+Activar un método sin sus datos se trata como no configurado, así que comprueba los campos después de encenderlo.
 
 ## Límite mensual
 
-El plan gratuito incluye un pago completado al mes. Cuando se alcanza el límite, la página de pago explica el límite mensual en lugar de mostrar un error genérico. Las solicitudes de Bizum pendientes cuentan mientras esperan; un checkout abandonado no.
+El plan gratuito incluye un pago completado al mes. Cuando se alcanza el límite, la página de pago explica el límite mensual en lugar de mostrar un error genérico. Las solicitudes pendientes (Bizum o transferencia) cuentan mientras esperan; un checkout abandonado no.
 
 ## Relacionado
 
