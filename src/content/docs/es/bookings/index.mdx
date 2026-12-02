@@ -1,9 +1,9 @@
 ---
 title: "Reservas online"
-description: "Cómo reserva un cliente una sesión, cómo funcionan la señal y la factura y qué pasa después de pagar."
+description: "Cómo reserva un cliente una sesión, cómo funcionan la señal, las reservas sin pago y las facturas, y qué pasa después de reservar."
 help:
   section: bookings
-  summary: Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal o el pago completo con los datos de factura antes del checkout.
+  summary: Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal, el pago completo o recibe una solicitud sin pago.
   appRoutes: [bookings, bookings.settings, handle.book]
 ---
 
@@ -12,7 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <HelpMeta
   section="bookings"
-  summary="Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal o el pago completo con los datos de factura antes del checkout."
+  summary="Comparte una página de reservas, deja que el cliente elija sesión y hora, y cobra la señal, el pago completo o recibe una solicitud sin pago."
   routes={['bookings', 'bookings.settings', 'handle.book']}
 />
 
@@ -36,7 +36,7 @@ La página de reservas es pública: el cliente no necesita cuenta.
 
 3. **Deja sus datos.** Nombre, email y, si lo pides, teléfono. Aquí también puede marcar **¿Necesitas factura?** e introducir los datos fiscales antes de pagar.
 
-4. **Paga la señal o el importe completo.** Tarjeta con Stripe, o Bizum si lo tienes activado.
+4. **Paga o envía una solicitud.** Si el producto requiere pago, paga la señal o el importe completo con tarjeta o Bizum. Si has desactivado el pago para ese producto, envía una solicitud y tú la confirmas desde la agenda.
 
 </Steps>
 
@@ -46,30 +46,48 @@ La página de reservas es pública: el cliente no necesita cuenta.
 
 Abre **Reservas → Ajustes** y revisa:
 
-- **Productos.** Nombre, duración, precio, señal y si el producto está activo.
-- **Disponibilidad.** Las franjas semanales que puede ofrecer la página.
-- **Pagos.** Tarjeta con Stripe, Bizum o ambos.
-- **Política de cancelación.** Si la añades, el cliente tiene que aceptarla antes de reservar.
+- **Productos.** Nombre, duración, precio, señal, si el producto está activo y si requiere pago.
+- **Horario.** Las franjas semanales que puede ofrecer la página.
+- **Reglas.** Reglas de reserva, recordatorios y política de cancelación.
+- **Pagos.** Tarjeta con Stripe, Bizum o ambos, y la señal por defecto.
+- **Facturación.** Si las facturas se crean automáticamente y si se emiten automáticamente.
 
 La página usa la misma disponibilidad que la agenda: un bloqueo manual o una sesión existente quitan la hora para todo el mundo.
 
+## Reservas sin pago
+
+Puedes dejar que el cliente reserve una sesión sin pagar ahora. Edita el producto y desactiva **Requiere pago** (está activado por defecto). Está pensado para productos que no piden señal: al desactivar el pago, la señal se oculta y se borra.
+
+Cuando un cliente reserva ese producto:
+
+- La reserva se crea como **Pendiente de confirmación** y bloquea la hora. No caduca automáticamente.
+- El cliente recibe un email de solicitud y tú recibes una notificación.
+- Confírmala desde la agenda con **Confirmar reserva**. Se crea el photoshoot y se envía el email de confirmación normal.
+- Cuando el cliente pague después, usa **Registrar pago** en el detalle de la reserva. Registra el dinero recibido sin crear una factura.
+
+Si necesitas una factura para ese pago, genérala después desde la reserva o desde el pago.
+
 ## Señal y pago completo
 
-Puedes pedir el importe completo o una señal. Cuando el cliente paga una señal, la factura en borrador cubre el **total de la reserva** y deja el resto como pendiente. Cuando se paga el saldo, se enlaza con la misma factura y el pendiente desaparece.
+Puedes pedir el importe completo o una señal. Cuando se genera una factura para una señal, cubre el **total de la reserva** y deja el resto como pendiente. Cuando se paga el saldo, se enlaza con la misma factura y el pendiente desaparece.
 
-El email de confirmación llega al cliente y a ti, con los datos de la sesión, los enlaces de calendario y la factura si existe. La copia del cliente indica qué se ha pagado y qué queda pendiente.
+El email de confirmación llega al cliente y a ti, con los datos de la sesión y los enlaces de calendario. La copia del cliente indica qué se ha pagado y qué queda pendiente.
 
 ## Datos de factura antes de pagar
 
 La casilla de factura es opcional. Si el cliente la marca, la app pide nombre fiscal, NIF, dirección, ciudad, código postal y país. El país es una lista buscable, no un código de dos letras.
 
-Esos datos se copian a la ficha del cliente y se usan en la factura en borrador. Si el cliente no pide factura, la reserva funciona igual: la factura se crea **simplificada** y puedes completar los datos fiscales después desde su ficha.
+Esos datos se copian a la ficha del cliente. Por defecto no se crea ninguna factura automáticamente: activa **Crear la factura automáticamente cuando el cliente facilite datos de facturación** en *Reservas → Ajustes* si quieres un borrador en cuanto se registre un pago. Si no, pulsa **Generar factura** en el detalle de la reserva cuando la necesites.
 
-Ojo con un detalle: si tienes activado **Emitir la factura automáticamente al cobrar**, esa factura simplificada se emite en el momento, no se queda en borrador. Consulta [Facturas en resumen](/es/money/invoices/) para ver qué ocurre en cada caso antes de activarlo.
+Si el cliente no pide factura, la reserva funciona igual. Puedes generar una factura simplificada a mano o completar los datos fiscales después desde su ficha. Consulta [Facturas en resumen](/es/money/invoices/) para ver qué ocurre en cada caso.
 
 ## Después de la reserva
 
-La sesión aparece en **Reservas** y bloquea su hora. El cliente recibe la confirmación y el archivo de calendario; tú recibes el mismo resumen con un enlace a la agenda y, cuando existe, a la factura.
+La sesión aparece en **Reservas** y bloquea su hora. Una reserva sin pago queda como **Pendiente de confirmación** hasta que la confirmes. El cliente recibe la confirmación y el archivo de calendario; tú recibes el mismo resumen con un enlace a la agenda y, cuando existe, a la factura.
+
+## Reservas canceladas o caducadas
+
+El enlace del email de confirmación siempre muestra el estado actual de la reserva: confirmada, pendiente de confirmación, cancelada o caducada. Si está cancelada, también muestra el motivo y, cuando se pagó dinero, recuerda al cliente que los reembolsos se gestionan aparte.
 
 ## Límite mensual
 

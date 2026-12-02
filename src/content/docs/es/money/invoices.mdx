@@ -1,6 +1,6 @@
 ---
 title: "Facturas en resumen"
-description: "Cómo se crea una factura paso a paso, cuándo pasa a ser oficial y qué puedes hacer con ella después de emitirla."
+description: "Cómo se crea una factura paso a paso, desde una reserva o desde cero, cuándo pasa a ser oficial y qué puedes hacer con ella después de emitirla."
 help:
   section: money.invoices
   summary: Una factura se prepara en tres pasos y es un borrador hasta que la emites. Al emitirla recibe número y PDF, y el cliente recibe un enlace público.
@@ -43,6 +43,8 @@ Tres pasos. Hasta el último, lo que tienes es un borrador y no consume número.
 <Screenshot src={createInvoice} alt="El paso 3 del asistente de facturas, con el número sugerido, el resumen de totales y el botón Emitir" caption="El paso 3 es el único que emite: hasta aquí todo sigue siendo un borrador." />
 
 El número del paso 3 es una sugerencia. Puedes cambiarlo una vez, al emitir, para que coincida con un formato que ya uses (`INV-0042`, `2026/0042`). Si queda por debajo del último número o deja un hueco, la app te avisa, pero no te bloquea.
+
+También puedes empezar desde una reserva. Ábrela en la agenda y pulsa **Generar factura**. Usa el primer pago completado y los datos del cliente: una señal genera la factura por el total de la reserva con el saldo pendiente, y un pago completo genera una factura pagada. Antes tiene que haber un pago registrado.
 
 ## Después de emitir
 
@@ -96,29 +98,34 @@ Picstome no es un sistema de facturación homologado (no imprime VERI*FACTU ni e
 
 ## Facturas de reservas y enlaces de pago
 
-Un pago de reserva completado o un enlace de pago cobrado crea su propia factura en borrador, así no tienes que volver a escribir el cliente y el importe.
+Un pago de reserva completado o un enlace de pago cobrado puede crear su propia factura en borrador, pero solo cuando **Crear la factura automáticamente cuando el cliente facilite datos de facturación** está activado en *Reservas → Ajustes* y el cliente tiene los datos fiscales completos. Por defecto está desactivado.
 
-La señal de una reserva es especial: el borrador cubre el **total de la reserva** y deja el saldo restante como pendiente en la misma factura. Cuando se paga el saldo, se enlaza con esa factura y el pendiente desaparece. Una reserva pagada completa nace como factura pagada.
+La señal de una reserva es especial: cuando se genera una factura para ella, cubre el **total de la reserva** y deja el saldo restante como pendiente en la misma factura. Cuando se paga el saldo, se enlaza con esa factura y el pendiente desaparece. Una reserva pagada completa genera una factura pagada al generarla.
 
 ### Una reserva, una factura
 
 Una reserva nunca genera dos facturas. La señal y el saldo son dos pagos del **mismo** documento.
 
-La factura se crea siempre como borrador, diga lo que diga el ajuste. Lo que cambia es si se emite en el momento. En *Reservas → Ajustes*, **Emitir la factura automáticamente al cobrar** decide eso:
+Por defecto no se crean facturas automáticamente. **Generar factura** en el detalle de la reserva crea un borrador a partir del primer pago completado. La generación manual nunca emite la factura, aunque **Emitir la factura automáticamente después de crearla** esté activado.
 
-| El ajuste | Datos fiscales del cliente | Qué pasa |
+| Crear automáticamente | Datos fiscales del cliente | Qué pasa |
 | --- | --- | --- |
-| Desactivado | Cualquiera | Recibes un **borrador** y lo emites tú al revisarlo. |
-| Activado | Completos | La factura se **emite** al cobrar el pago. |
-| Activado | Faltan | La factura sale **simplificada** y también se emite, siempre que el importe esté por debajo del límite legal. |
+| Desactivado | Cualquiera | No hay factura. Genérala desde la reserva cuando la necesites. |
+| Activado | Completos | Se crea un borrador; si la emisión automática está activada y tus datos de emisor están completos, se emite al momento. |
+| Activado | Faltan | No hay factura. Genera una simplificada a mano si la necesitas. |
 
-La última fila sorprende: un cliente que no pide factura y deja los datos fiscales vacíos acaba con un documento numerado, porque una factura simplificada no identifica al destinatario. Es legal en una venta a un particular por debajo del límite, pero significa que en ella no aparece ningún NIF. Por encima de ese límite la factura se queda en borrador.
+Los enlaces de pago siguen las mismas reglas. Una reserva sin un pago registrado no puede generar factura: registra el pago primero.
 
 Si tus propios datos fiscales están incompletos no se emite nada: la app deja la factura en borrador hasta que los completes.
 
 ## Cuando cobras fuera de Picstome
 
-Un cobro puede llegar sin registro bancario en la app: efectivo, una transferencia, un Bizum que confirmas a mano. Para eso está **Marcar como pagada**, que no es lo mismo que un pago.
+Un cobro puede llegar sin registro bancario en la app: efectivo, una transferencia, un Bizum que confirmas a mano. Hay dos acciones distintas:
+
+- **Registrar pago** en el detalle de la reserva registra el dinero recibido (efectivo, transferencia, Bizum o tarjeta) y añade un pago. No crea una factura.
+- **Marcar como pagada** en una factura la da por cobrada sin añadir un pago.
+
+Para una reserva confirmada sin pago, usa **Registrar pago** primero y después **Generar factura** si necesitas el documento.
 
 - **Pagado** es lo que la factura da por cobrado. Al pulsar *Marcar como pagada* pasa al total completo.
 - **Pagos** es lo que entró de verdad por la app. Una señal pagada con tarjeta aparece aquí.
