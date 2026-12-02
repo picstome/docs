@@ -1,9 +1,9 @@
 ---
 title: "Online bookings"
-description: "How clients book a session, how deposits and invoices work, and what happens after they pay."
+description: "How clients book a session, how deposits, pay-later requests and invoices work, and what happens after they book."
 help:
   section: bookings
-  summary: Share a booking page, let the client choose a session and time, and collect a deposit or the full payment with the invoice details before checkout.
+  summary: Share a booking page, let the client choose a session and time, and collect a deposit, the full payment or a request without payment.
   appRoutes: [bookings, bookings.settings, handle.book]
 ---
 
@@ -12,7 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <HelpMeta
   section="bookings"
-  summary="Share a booking page, let the client choose a session and time, and collect a deposit or the full payment with the invoice details before checkout."
+  summary="Share a booking page, let the client choose a session and time, and collect a deposit, the full payment or a request without payment."
   routes={['bookings', 'bookings.settings', 'handle.book']}
 />
 
@@ -36,7 +36,7 @@ The booking page is public: the client does not need an account.
 
 3. **Leave their details.** Name, email and, if you require it, phone. This is also where they can tick **Do you need an invoice?** and enter the fiscal data before paying.
 
-4. **Pay the deposit or the full amount.** Card through Stripe, or Bizum when you have it enabled.
+4. **Pay, or send a request.** If the product requires payment, they pay the deposit or the full amount with card or Bizum. If you turned payment off for the product, they send a request and you confirm it from the agenda.
 
 </Steps>
 
@@ -46,30 +46,48 @@ The booking page is public: the client does not need an account.
 
 Open **Bookings → Settings** and check:
 
-- **Products.** Name, duration, price, deposit and whether the product is active.
-- **Availability.** The weekly windows the booking page can offer.
-- **Payments.** Card through Stripe, Bizum, or both.
-- **Cancellation policy.** When you add one, the client has to accept it before booking.
+- **Products.** Name, duration, price, deposit, whether the product is active, and whether it requires payment.
+- **Schedule.** The weekly windows the booking page can offer.
+- **Rules.** Booking rules, reminders and the cancellation policy.
+- **Payments.** Card through Stripe, Bizum or both, and the default deposit.
+- **Invoicing.** Whether invoices are created automatically and whether they are issued automatically.
 
 The booking page follows the same live availability as the agenda: a manual block or an existing session removes the slot for everyone.
 
+## Sessions without payment
+
+You can let clients book a session without paying now. Edit the product and turn off **Require payment** (it is on by default). This is intended for products that do not ask for a deposit: turning payment off hides and clears the deposit.
+
+When a client books that product:
+
+- The booking is created as **Pending confirmation** and holds the slot. It does not expire automatically.
+- The client receives a request email and you receive a notification.
+- Confirm it from the agenda with **Confirm booking**. The photoshoot is created and the normal confirmation email is sent.
+- When the client pays later, use **Record payment** in the booking detail. It records money received without creating an invoice.
+
+If you need an invoice for that payment, generate it afterwards from the booking or from the payment.
+
 ## Deposit and full payment
 
-You can ask for the full amount or for a deposit. When the client pays a deposit, the draft invoice covers the **full booking total** and leaves the rest as pending. When the balance is paid, it is linked to the same invoice and the pending amount disappears.
+You can ask for the full amount or for a deposit. When an invoice is generated for a deposit, it covers the **full booking total** and leaves the rest as pending. When the balance is paid, it is linked to the same invoice and the pending amount disappears.
 
-The confirmation email goes to the client and to you, with the session details, the calendar links and the invoice when one exists. The client copy says what was paid and what is still pending.
+The confirmation email goes to the client and to you, with the session details and the calendar links. The client copy says what was paid and what is still pending.
 
 ## Invoice details before paying
 
 The invoice checkbox is optional. If the client ticks it, the app asks for the legal name, tax ID, address, city, postal code and country. The country field is a searchable list, not a two-letter code.
 
-Those details are copied to the client record and used for the draft invoice. If the client does not ask for an invoice, the booking still works: the invoice is created as a **simplified** one and you can complete the fiscal data later from the client record.
+Those details are copied to the client record. An invoice is not created automatically by default: enable **Create the invoice automatically when the client provides billing data** in *Bookings → Settings* if you want a draft as soon as a payment is recorded. Otherwise, press **Generate invoice** in the booking detail when you need one.
 
-Careful with one thing: if you turned on **Issue the invoice automatically when the payment is collected**, that simplified invoice is issued straight away, not left as a draft. Check [Invoices in a nutshell](/money/invoices/) to see what happens in each case before you enable it.
+If the client does not ask for an invoice, the booking still works. You can generate a simplified invoice manually, or complete the fiscal data later from the client record. Check [Invoices in a nutshell](/money/invoices/) to see what happens in each case.
 
 ## After the booking
 
-The session appears in **Bookings** and blocks its slot. The client receives the confirmation and the calendar file; you receive the same summary with a link to the agenda and, when there is one, to the invoice.
+The session appears in **Bookings** and blocks its slot. A request-only booking waits as **Pending confirmation** until you confirm it. The client receives the confirmation and the calendar file; you receive the same summary with a link to the agenda and, when there is one, to the invoice.
+
+## Cancelled or expired bookings
+
+The link in the confirmation email always shows the current status of the booking: confirmed, pending confirmation, cancelled or expired. A cancelled booking also shows the reason and, when money was paid, reminds the client that refunds are handled separately.
 
 ## Monthly limit
 

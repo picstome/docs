@@ -1,6 +1,6 @@
 ---
 title: "Invoices in a nutshell"
-description: "How to create an invoice step by step, when it becomes official, and what you can do with it after issuing it."
+description: "How to create an invoice step by step, from a booking or from scratch, when it becomes official, and what you can do with it after issuing it."
 help:
   section: money.invoices
   summary: An invoice is prepared in three steps and stays a draft until you issue it. Issuing assigns a number and a PDF, and the client gets a public link.
@@ -43,6 +43,8 @@ Three steps. Until the last one, what you have is a draft and it consumes no num
 <Screenshot src={createInvoice} alt="Step 3 of the invoice wizard with the suggested number, the totals summary and the Issue button" caption="Step 3 is the only one that issues: until then everything is still a draft." />
 
 The number on step 3 is a suggestion. You can change it once, when issuing, to match a format you already use (`INV-0042`, `2026/0042`). If it is lower than the last number or leaves a gap, the app warns you but does not block you.
+
+You can also start from a booking. Open it in the agenda and press **Generate invoice**. It uses the first completed payment and the client data: a deposit produces the full-booking invoice with the balance pending, and a full payment produces a paid invoice. You need a recorded payment first.
 
 ## After issuing
 
@@ -96,29 +98,34 @@ Picstome is not a certified invoicing system (it does not print VERI*FACTU or th
 
 ## Invoices from bookings and payment links
 
-A completed booking payment or a paid payment link creates its own draft invoice, so you do not have to type the client and the amount again.
+A completed booking payment or a paid payment link can create its own draft invoice, but only when **Create the invoice automatically when the client provides billing data** is enabled in *Bookings → Settings* and the client has complete fiscal data. It is off by default.
 
-A booking deposit is special: the draft covers the **full booking total** and keeps the remaining balance as pending on the same invoice. When the balance is paid, it is linked to that invoice and the pending amount disappears. A booking paid in full starts as a paid invoice.
+A booking deposit is special: when an invoice is generated for it, it covers the **full booking total** and keeps the remaining balance as pending on the same invoice. When the balance is paid, it is linked to that invoice and the pending amount disappears. A booking paid in full produces a paid invoice when generated.
 
 ### One booking, one invoice
 
 A booking never produces two invoices. The deposit and the balance are two payments on the **same** document.
 
-The invoice is created as a draft every time, whatever the settings say. What changes is whether it is issued straight away. In *Bookings → Settings*, **Issue the invoice automatically when the payment is collected** decides that:
+Invoices are not created automatically by default. **Generate invoice** in the booking detail creates a draft from the first completed payment. Manual generation never issues the invoice, even when **Issue the invoice automatically after creating it** is on.
 
-| The setting | Client fiscal data | What happens |
+| Create automatically | Client billing data | What happens |
 | --- | --- | --- |
-| Off | Any | You get a **draft** and issue it yourself when you review it. |
-| On | Complete | The invoice is **issued** the moment the payment is collected. |
-| On | Missing | The invoice becomes **simplified** and is issued too, as long as the amount is under the legal limit. |
+| Off | Any | No invoice. Generate it from the booking when needed. |
+| On | Complete | A draft is created; if auto-issue is on and your issuer data is complete, it is issued immediately. |
+| On | Missing | No invoice. Generate a simplified one manually if needed. |
 
-The last row surprises people: a client who does not ask for an invoice and leaves the fiscal data empty still gets a numbered document, because a simplified invoice does not identify the recipient. That is legal for a sale to a private individual under the limit, but it means no tax ID appears on it. Above that limit the invoice stays a draft.
+Payment links follow the same rules. A booking without a recorded payment cannot generate an invoice: record the payment first.
 
 If your own fiscal data is incomplete, nothing is issued: the app leaves the invoice as a draft until you fill it in.
 
 ## When you get paid outside Picstome
 
-A payment can arrive without a bank record in the app: cash, a transfer, a Bizum you confirm by hand. That is what **Mark as paid** is for, and it is not the same as a payment.
+A payment can arrive without a bank record in the app: cash, a transfer, a Bizum you confirm by hand. There are two different actions:
+
+- **Record payment** in the booking detail records the money received (cash, transfer, Bizum or card) and adds a payment row. It does not create an invoice.
+- **Mark as paid** on an invoice marks it as collected without adding a payment row.
+
+For a booking confirmed without payment, use **Record payment** first and then **Generate invoice** if you need a document.
 
 - **Paid** is what the invoice counts as collected. Pressing *Mark as paid* sets it to the full total.
 - **Payments** are what actually came through the app. A deposit paid by card appears here.
