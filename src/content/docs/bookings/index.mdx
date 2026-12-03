@@ -36,7 +36,7 @@ The booking page is public: the client does not need an account.
 
 3. **Leave their details.** Name, email and, if you require it, phone. This is also where they can tick **Do you need an invoice?** and enter the fiscal data before paying.
 
-4. **Pay, or send a request.** If the product requires payment, they pay the deposit or the full amount with card or Bizum. If you turned payment off for the product, they send a request and you confirm it from the agenda.
+4. **Pay, or send a request.** If the product requires payment, they pay the deposit or the full amount with card, Bizum or a bank transfer. If you turned payment off for the product, they send a request and you confirm it from the agenda.
 
 </Steps>
 
@@ -49,7 +49,7 @@ Open **Bookings → Settings** and check:
 - **Products.** Name, duration, price, deposit, whether the product is active, and whether it requires payment.
 - **Schedule.** The weekly windows the booking page can offer.
 - **Rules.** Booking rules, reminders and the cancellation policy.
-- **Payments.** Card through Stripe, Bizum or both, and the default deposit.
+- **Payments.** Card through Stripe, Bizum, bank transfer, and the default deposit.
 - **Invoicing.** Whether invoices are created automatically and whether they are issued automatically.
 
 The booking page follows the same live availability as the agenda: a manual block or an existing session removes the slot for everyone.
@@ -81,6 +81,10 @@ Those details are copied to the client record. An invoice is not created automat
 
 If the client does not ask for an invoice, the booking still works. You can generate a simplified invoice manually, or complete the fiscal data later from the client record. Check [Invoices in a nutshell](/money/invoices/) to see what happens in each case.
 
+## Rescheduling and cancellation
+
+Only the photographer can move a booking. Open it from the agenda and use **Reschedule booking**: the same booking, customer, amounts and invoice are kept, the linked session moves with it, and the client and photographer get the new date and time. **Cancel booking** sends the cancellation email and keeps the cancellation policy that the client accepted.
+
 ## After the booking
 
 The session appears in **Bookings** and blocks its slot. A request-only booking waits as **Pending confirmation** until you confirm it. The client receives the confirmation and the calendar file; you receive the same summary with a link to the agenda and, when there is one, to the invoice.
@@ -88,6 +92,10 @@ The session appears in **Bookings** and blocks its slot. A request-only booking 
 ## Cancelled or expired bookings
 
 The link in the confirmation email always shows the current status of the booking: confirmed, pending confirmation, cancelled or expired. A cancelled booking also shows the reason and, when money was paid, reminds the client that refunds are handled separately.
+
+## Finance overview
+
+The **Finance** page brings revenue, unpaid and draft invoices, recent payments and bookings waiting for payment into one screen. Use it to see what is still owed without opening the agenda.
 
 ## Monthly limit
 

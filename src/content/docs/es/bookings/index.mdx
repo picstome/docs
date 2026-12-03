@@ -36,7 +36,7 @@ La página de reservas es pública: el cliente no necesita cuenta.
 
 3. **Deja sus datos.** Nombre, email y, si lo pides, teléfono. Aquí también puede marcar **¿Necesitas factura?** e introducir los datos fiscales antes de pagar.
 
-4. **Paga o envía una solicitud.** Si el producto requiere pago, paga la señal o el importe completo con tarjeta o Bizum. Si has desactivado el pago para ese producto, envía una solicitud y tú la confirmas desde la agenda.
+4. **Paga o envía una solicitud.** Si el producto requiere pago, paga la señal o el importe completo con tarjeta, Bizum o transferencia bancaria. Si has desactivado el pago para ese producto, envía una solicitud y tú la confirmas desde la agenda.
 
 </Steps>
 
@@ -49,7 +49,7 @@ Abre **Reservas → Ajustes** y revisa:
 - **Productos.** Nombre, duración, precio, señal, si el producto está activo y si requiere pago.
 - **Horario.** Las franjas semanales que puede ofrecer la página.
 - **Reglas.** Reglas de reserva, recordatorios y política de cancelación.
-- **Pagos.** Tarjeta con Stripe, Bizum o ambos, y la señal por defecto.
+- **Pagos.** Tarjeta con Stripe, Bizum, transferencia bancaria y la señal por defecto.
 - **Facturación.** Si las facturas se crean automáticamente y si se emiten automáticamente.
 
 La página usa la misma disponibilidad que la agenda: un bloqueo manual o una sesión existente quitan la hora para todo el mundo.
@@ -81,6 +81,10 @@ Esos datos se copian a la ficha del cliente. Por defecto no se crea ninguna fact
 
 Si el cliente no pide factura, la reserva funciona igual. Puedes generar una factura simplificada a mano o completar los datos fiscales después desde su ficha. Consulta [Facturas en resumen](/es/money/invoices/) para ver qué ocurre en cada caso.
 
+## Reprogramar y cancelar
+
+Solo el fotógrafo puede mover una reserva. Ábrela desde la agenda y usa **Reprogramar reserva**: se conservan la misma reserva, el cliente, los importes y la factura; la sesión vinculada se mueve con ella y el cliente y el fotógrafo reciben la nueva fecha y hora. **Cancelar reserva** envía el email de cancelación y mantiene la política que aceptó el cliente.
+
 ## Después de la reserva
 
 La sesión aparece en **Reservas** y bloquea su hora. Una reserva sin pago queda como **Pendiente de confirmación** hasta que la confirmes. El cliente recibe la confirmación y el archivo de calendario; tú recibes el mismo resumen con un enlace a la agenda y, cuando existe, a la factura.
@@ -88,6 +92,10 @@ La sesión aparece en **Reservas** y bloquea su hora. Una reserva sin pago queda
 ## Reservas canceladas o caducadas
 
 El enlace del email de confirmación siempre muestra el estado actual de la reserva: confirmada, pendiente de confirmación, cancelada o caducada. Si está cancelada, también muestra el motivo y, cuando se pagó dinero, recuerda al cliente que los reembolsos se gestionan aparte.
+
+## Resumen financiero
+
+La página **Finanzas** reúne ingresos, facturas pendientes y en borrador, pagos recientes y reservas esperando pago. Sirve para ver lo que queda por cobrar sin abrir la agenda.
 
 ## Límite mensual
 
