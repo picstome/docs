@@ -1,9 +1,9 @@
 ---
 title: "Payment links"
-description: "Request a one-off payment with a shareable link, with card, Bizum and invoice details before checkout."
+description: "Request a one-off payment with a shareable link, with card, Bizum, bank transfer and invoice details before checkout."
 help:
   section: money.payment-links
-  summary: A payment link is a public page with an amount and a note. The client can pay by card or Bizum and enter invoice details before paying.
+  summary: A payment link is a public page with an amount and a note. The client can pay by card, Bizum or bank transfer and enter invoice details before paying.
   appRoutes: [payments, handle.pay]
 ---
 
@@ -12,7 +12,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 <HelpMeta
   section="money.payment-links"
-  summary="A payment link is a public page with an amount and a note. The client can pay by card or Bizum and enter invoice details before paying."
+  summary="A payment link is a public page with an amount and a note. The client can pay by card, Bizum or bank transfer and enter invoice details before paying."
   routes={['payments', 'handle.pay']}
 />
 
@@ -41,7 +41,7 @@ You can send it by email, WhatsApp or any message. The client does not need a Pi
 
 2. **Invoice, if they need one.** The checkbox reveals the legal name, tax ID, address, city and country. The country list is searchable.
 
-3. **Card or Bizum.** Card goes to Stripe Checkout. Bizum shows your phone and a reference; you confirm the transfer from **Payments**.
+3. **Card, Bizum or bank transfer.** Card goes to Stripe Checkout. The two manual methods show what the client needs to send the money — your Bizum phone, or the account holder and account number — plus a reference. You confirm it from **Payments** once the money arrives.
 
 </Steps>
 
@@ -53,11 +53,22 @@ The invoice fields are optional. When the client fills them, they are copied to 
 
 ## The payment button on your profile
 
-The **Pay** button on your public profile uses the same flow. The modal only asks for the amount and the note, then redirects to the payment page, where the client chooses card or Bizum and enters invoice details. In production the client ends on Stripe; in local fake-payments mode the payment is simulated.
+The **Pay** button on your public profile uses the same flow. The modal only asks for the amount and the note, then redirects to the payment page, where the client chooses card, Bizum or bank transfer and enters invoice details. In production the client ends on Stripe; in local fake-payments mode the payment is simulated.
+
+## Manual payments
+
+Bizum and bank transfer work the same way: the client sends the money outside the app and you confirm it by hand. Configure them once in **Payment settings** or **Bookings → Settings → Payments**; both screens edit the same team configuration, shared with bookings.
+
+- **Bizum** needs a phone number. The client sends the amount to it.
+- **Bank transfer** needs the account holder and the account number, plus optional instructions.
+
+The account number is free text on purpose. We do not validate it, because photographers outside the EU need to type a local account, not a European IBAN. The page shows it and offers a copy button, so the client transfers exactly what you wrote: double-check it when saving.
+
+Enabling a method without its details is treated as not configured, so check the fields after switching it on.
 
 ## Monthly limit
 
-The free plan includes one completed payment per month. When the limit is reached, the payment page explains the monthly limit instead of showing a generic error. Pending Bizum requests count while they wait; an abandoned checkout does not.
+The free plan includes one completed payment per month. When the limit is reached, the payment page explains the monthly limit instead of showing a generic error. Pending manual requests (Bizum or transfer) count while they wait; an abandoned checkout does not.
 
 ## Related
 
