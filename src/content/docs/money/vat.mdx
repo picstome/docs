@@ -51,13 +51,17 @@ The original keeps its number and its PDF untouched. The corrective gets a numbe
 
 This is the behavior the law expects: an audit trail, not a rewritten history.
 
+### Cancel an invoice
+
+If the work was not done and there is nothing to charge, use **Cancel invoice** instead of marking anything as paid. The app issues a corrective with every amount at zero, the original becomes rectified and no amount is left pending. The payment state always stays on the original invoice.
+
 ## What a corrective invoice does not do
 
 - It does not delete the original.
 - It does not modify the original PDF.
 - It does not automatically refund anything. If money moved, you handle the refund separately (or through Stripe).
 
-You can issue a corrective invoice with a negative amount (a credit) or with the corrected positive amount, depending on how you want the pair to read. The important part is that the pair tells the whole story.
+A full cancellation uses a corrective invoice with every amount at zero. For a partial correction, issue the corrective with the corrected positive amount. The important part is that the pair tells the whole story.
 
 ## Practical checklist
 

@@ -51,13 +51,17 @@ La original conserva su número y su PDF intactos. La rectificativa toma un núm
 
 Ese es el comportamiento que espera la ley: un rastro auditable, no una historia reescrita.
 
+### Anular una factura
+
+Si el trabajo no se realizó y no hay nada que cobrar, usa **Anular factura** en vez de marcar nada como pagado. La app emite una rectificativa con todos los importes a 0: la original queda rectificada y no queda ningún importe pendiente. El estado de pago se queda siempre en la factura original.
+
 ## Lo que una rectificativa no hace
 
 - No borra la original.
 - No modifica el PDF original.
 - No devuelve dinero automáticamente. Si hubo un movimiento, gestionas la devolución aparte (o con Stripe).
 
-Puedes emitir una rectificativa con importe negativo (un abono) o con el importe positivo corregido, según cómo quieras que se lea el par. Lo importante es que el par cuente la historia completa.
+La anulación completa se hace con una rectificativa con todos los importes a 0. Para una corrección parcial, emite la rectificativa con el importe positivo corregido. Lo importante es que el par cuente la historia completa.
 
 ## Lista de comprobación
 
