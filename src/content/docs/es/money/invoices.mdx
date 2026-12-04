@@ -58,8 +58,11 @@ Una factura emitida ya no se edita como un borrador. Desde su página puedes:
 - **Marcarla como pagada** (o volver a pendiente) cuando cobras fuera de Picstome. Si el pago llega por Stripe, se marca sola.
 - **Duplicarla** para preparar la factura del mes siguiente con el mismo cliente y las mismas líneas. La copia nace como borrador y no copia el número.
 - **Rectificarla** si el documento ya emitido tiene un error. No se modifica el original: se emite una [factura rectificativa](/es/money/vat/).
+- **Anularla** cuando el trabajo no se realizó. La app emite una rectificativa con todos los importes a 0: la original queda rectificada y sin nada pendiente.
 
 Lo único editable después de emitir son las notas y el estado de pago. Si el cambio afecta a importes, datos fiscales o líneas, va por rectificativa.
+
+El estado de pago pertenece a la **factura original**. La rectificativa solo lleva los importes corregidos: nunca muestra un pago pendiente ni se puede marcar como pagada. Si una factura ya pagada se rectifica, sigue pagada y su importe pasa a ser el de la rectificativa.
 
 ## Borrador, emitida, pagada
 
@@ -144,6 +147,8 @@ Marcada como pagada el 1 de diciembre de 2026
 La línea **Cobrado fuera de la app** es la parte que ningún pago explica: 60 € de señal en la app más 240 € que cobraste a mano. Sin ella, un importe pagado de 300 € sobre un único pago de 60 € parece un error.
 
 Puedes deshacer la marca con el mismo botón (**Marcar como pendiente**) mientras los pagos no cubran el total. Cuando los pagos cubren la factura de verdad, se queda pagada por sí sola.
+
+Si la factura se anuló con una rectificativa a 0, no tiene importe pendiente ni estado de pago que gestionar.
 
 ## Límite mensual
 
