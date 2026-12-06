@@ -1,6 +1,6 @@
 ---
 title: "Plans and storage"
-description: "What the free plan includes, what the subscription changes, and why galleries expire after a year unless you upgrade."
+description: "What the free plan includes, what the subscription changes, what happens if a payment fails, and why galleries expire after a year unless you upgrade."
 help:
   section: start.plans-and-storage
   summary: The plan changes storage, limits per month and whether galleries expire. Every feature is available on every plan.
@@ -39,6 +39,8 @@ The plan only changes capacity:
 | Public galleries (portfolio) expire | Never | Never | Never |
 | White label (`Powered by Picstome`) | No | Yes | Yes |
 
+A paid subscription that ends, whether you cancel it or a payment is not recovered, returns the account to the free plan. After a warning, all its galleries are deleted after seven days, public portfolio included; see [If a payment fails](#if-a-payment-fails).
+
 ## What "1 GB" means in practice
 
 Storage counts the files Picstome keeps: the processed images, the videos, the PDFs and the temporary ZIPs you generate for downloads.
@@ -51,9 +53,19 @@ A typical wedding delivery of 600 web-sized JPEGs sits around 1–2 GB, so the f
 
 On the free and lifetime plans, a private gallery expires **one year after it was created**, not after the last visit. The date is a ceiling: you can move the expiration earlier or later, but never beyond one year from creation.
 
-When the date is close, you get an email three days before. When it passes, the gallery and its files are deleted. Public galleries used for the portfolio never expire.
+When the date is close, you get an email three days before. When it passes, the gallery and its files are deleted. Public galleries used for the portfolio never expire **by date**.
 
-Subscribing removes the expiration date from that moment: galleries already created get their date cleared, and new ones created **in the app** are born without one. **Galleries created by an API client expire one month after creation by default**, even on a subscription: the client has to send a date (up to one year) or `null` to keep the gallery forever. If a subscription ends, galleries get a date again instead of disappearing overnight.
+Subscribing removes the expiration date from that moment: galleries already created get their date cleared, and new ones created **in the app** are born without one. **Galleries created by an API client expire one month after creation by default**, even on a subscription: the client has to send a date (up to one year) or `null` to keep the gallery forever. If a subscription ends, private galleries get a date again (one year from creation, or one month from now if that already passed) and public ones keep their link while the grace period runs. The account is already on the free plan, so its limits apply from that moment.
+
+## If a payment fails
+
+Stripe retries a failed renewal on its own for several days, but the account does not wait for those retries:
+
+- The account moves to the free plan **as soon as the first charge fails**: storage, monthly limits and gallery retention change immediately.
+- You get an email with a link to the billing portal to update the card. It is sent once per failed invoice, not once per retry.
+- Nothing is deleted while the charge can still succeed. If Stripe collects the payment, the plan and the retention dates are restored automatically.
+- If Stripe gives up (the subscription becomes *unpaid*) or the subscription is cancelled, you get a warning. **Seven days later every gallery in the account, public portfolio included, and its files are deleted** to free the storage. Renewing before that date keeps them.
+- If you cancel on purpose, you keep the subscription until the end of the paid period. After that, the same warning and seven-day deletion apply.
 
 ## The monthly limits
 
@@ -66,8 +78,8 @@ Only **completed** payments count for the payment limit. If a client opens a pay
 - **Upgrade:** from *Subscribe*. Stripe handles the payment and the plan applies immediately.
 - **Monthly to annual:** a monthly subscription can schedule the switch to annual from *Subscribe*. Nothing is charged today; the annual plan starts at the next renewal.
 - **The new plan must fit what you store.** You cannot move to a plan with less storage than you are already using. The *Subscribe* page greys out those plans and shows how much you use next to their limit, so you know how much to free first.
-- **Downgrade or cancel:** from the billing portal. You keep the subscription until the end of the paid period.
-- **Storage over the limit after a subscription ends:** uploads are blocked until you free space or subscribe again. Nothing is deleted automatically.
+- **Downgrade or cancel:** from the billing portal. You keep the subscription until the end of the paid period. When it ends, you get a deletion warning and have seven days to renew before the galleries and files are removed.
+- **Storage over the limit after a subscription ends:** uploads are blocked and the seven-day deletion warning starts. Renew or download what you need during the grace period.
 
 ## Where to check
 
