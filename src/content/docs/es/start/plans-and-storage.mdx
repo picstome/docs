@@ -1,6 +1,6 @@
 ---
 title: "Planes y almacenamiento"
-description: "Qué incluye el plan gratuito, qué cambia la suscripción y por qué las galerías caducan al año si no mejoras el plan."
+description: "Qué incluye el plan gratuito, qué cambia la suscripción, qué pasa si falla un pago y por qué las galerías caducan al año si no mejoras el plan."
 help:
   section: start.plans-and-storage
   summary: El plan cambia el almacenamiento, los límites mensuales y si las galerías caducan. Todas las funciones están en todos los planes.
@@ -39,6 +39,8 @@ El plan solo cambia la capacidad:
 | Galerías públicas (portfolio) caducan | Nunca | Nunca | Nunca |
 | Marca blanca (`Powered by Picstome`) | No | Sí | Sí |
 
+Una suscripción de pago que termina, la canceles tú o no se recupere un pago, devuelve la cuenta al plan gratuito. Tras un aviso, todas sus galerías se eliminan siete días después, incluido el portfolio público; consulta [Si falla un pago](#si-falla-un-pago).
+
 ## Qué significa "1 GB" en la práctica
 
 El almacenamiento cuenta los archivos que guarda Picstome: las imágenes procesadas, los vídeos, los PDF y los ZIP temporales que generas para descargar.
@@ -51,9 +53,19 @@ Una entrega de boda típica de 600 JPEG para web ronda 1–2 GB, así que el pla
 
 En los planes gratuito y de por vida, una galería privada caduca **un año después de crearse**, no después de la última visita. La fecha es un techo: puedes moverla antes o después, pero nunca más allá de un año desde la creación.
 
-Cuando la fecha se acerca, recibes un email tres días antes. Cuando pasa, la galería y sus archivos se eliminan. Las galerías públicas del portfolio nunca caducan.
+Cuando la fecha se acerca, recibes un email tres días antes. Cuando pasa, la galería y sus archivos se eliminan. Las galerías públicas del portfolio nunca caducan **por fecha**.
 
-Al suscribirte desaparece la fecha de caducidad desde ese momento: las galerías ya creadas se quedan sin fecha y las nuevas creadas **en la app** nacen sin ella. **Las galerías creadas por un cliente de la API caducan un mes después de crearse por defecto**, incluso con suscripción: el cliente tiene que enviar una fecha (hasta un año) o `null` para que no caduque nunca. Si la suscripción termina, las galerías vuelven a tener fecha en lugar de desaparecer de golpe.
+Al suscribirte desaparece la fecha de caducidad desde ese momento: las galerías ya creadas se quedan sin fecha y las nuevas creadas **en la app** nacen sin ella. **Las galerías creadas por un cliente de la API caducan un mes después de crearse por defecto**, incluso con suscripción: el cliente tiene que enviar una fecha (hasta un año) o `null` para que no caduque nunca. Si la suscripción termina, las galerías privadas vuelven a tener fecha (un año desde su creación, o un mes desde ahora si esa fecha ya pasó) y las públicas conservan su enlace mientras corre el periodo de gracia. La cuenta ya está en el plan gratuito, así que sus límites se aplican desde ese momento.
+
+## Si falla un pago
+
+Stripe reintenta una renovación fallida por su cuenta durante varios días, pero la cuenta no espera a esos reintentos:
+
+- La cuenta pasa al plan gratuito **en cuanto falla el primer cobro**: el almacenamiento, los límites mensuales y la retención de las galerías cambian al momento.
+- Recibes un email con un enlace al portal de facturación para actualizar la tarjeta. Se envía una vez por factura fallida, no una vez por reintento.
+- No se borra nada mientras el cobro pueda salir bien. Si Stripe consigue el pago, el plan y las fechas de retención se restauran solos.
+- Si Stripe se rinde (la suscripción pasa a *impagada*) o la suscripción se cancela, recibes un aviso. **Siete días después se eliminan todas las galerías de la cuenta, incluido el portfolio público, y sus archivos** para liberar el almacenamiento. Si renuevas antes de esa fecha, se conservan.
+- Si cancelas tú, mantienes la suscripción hasta el final del periodo pagado. Después se aplica el mismo aviso y los mismos siete días.
 
 ## Los límites mensuales
 
@@ -66,8 +78,8 @@ Solo cuentan los pagos **completados** para el límite de pagos. Si un cliente a
 - **Mejorar:** desde *Suscribirse*. Stripe gestiona el pago y el plan se aplica al momento.
 - **De mensual a anual:** una suscripción mensual puede programar el cambio a anual desde *Suscribirse*. Hoy no se cobra nada; el plan anual empieza en la siguiente renovación.
 - **El plan nuevo tiene que caber en lo que guardas.** No puedes pasar a un plan con menos almacenamiento del que ya usas. La página *Suscribirse* desactiva esos planes y muestra cuánto usas junto a su límite, para que sepas cuánto liberar antes.
-- **Bajar o cancelar:** desde el portal de facturación. Mantienes la suscripción hasta el final del periodo pagado.
-- **Almacenamiento por encima del límite al terminar una suscripción:** las subidas se bloquean hasta que liberes espacio o vuelvas a suscribirte. No se borra nada automáticamente.
+- **Bajar o cancelar:** desde el portal de facturación. Mantienes la suscripción hasta el final del periodo pagado. Cuando termina, recibes el aviso de borrado y tienes siete días para renovar antes de que se eliminen las galerías y sus archivos.
+- **Almacenamiento por encima del límite al terminar una suscripción:** las subidas se bloquean y empieza el aviso de borrado de siete días. Renueva o descarga lo que necesites durante el periodo de gracia.
 
 ## Dónde consultarlo
 
