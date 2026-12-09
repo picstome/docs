@@ -34,7 +34,7 @@ Three steps. Until the last one, what you have is a draft and it consumes no num
 
 1. **Client.** Search a record by name or tax ID, or create a new one. If the client is missing fiscal data, the app warns you before letting you continue.
 
-2. **Line items.** Add a description, quantity and price. You can add or remove lines; the total recalculates by itself.
+2. **Line items.** Add a description, quantity and price. You can add or remove lines; the total recalculates by itself. If you opened the invoice from the calculator, the first line and the taxes already carry the recommended price.
 
 3. **Review and issue.** Choose the invoice type, dates, VAT, IRPF withholding, discount, payment terms and notes. Check the number and press **Issue**.
 
@@ -43,6 +43,8 @@ Three steps. Until the last one, what you have is a draft and it consumes no num
 <Screenshot src={createInvoice} alt="Step 3 of the invoice wizard with the suggested number, the totals summary and the Issue button" caption="Step 3 is the only one that issues: until then everything is still a draft." />
 
 The number on step 3 is a suggestion. You can change it once, when issuing, to match a format you already use (`INV-0042`, `2026/0042`). If it is lower than the last number or leaves a gap, the app warns you but does not block you.
+
+If you still have to decide the price, **Calculate your rate** in the header opens the [session price calculator](/apps/calculator/).
 
 You can also start from a booking. Open it in the agenda and press **Generate invoice**. It uses the first completed payment and the client data: a deposit produces the full-booking invoice with the balance pending, and a full payment produces a paid invoice. You need a recorded payment first.
 
