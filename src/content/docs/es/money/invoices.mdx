@@ -34,7 +34,7 @@ Tres pasos. Hasta el último, lo que tienes es un borrador y no consume número.
 
 1. **Cliente.** Busca una ficha por nombre o NIF, o crea una nueva. Si al cliente le faltan datos fiscales, la app te avisa antes de dejarte avanzar.
 
-2. **Líneas.** Añade concepto, cantidad y precio. Puedes añadir o quitar líneas; el total se recalcula solo.
+2. **Líneas.** Añade concepto, cantidad y precio. Puedes añadir o quitar líneas; el total se recalcula solo. Si abriste la factura desde la calculadora, la primera línea y los impuestos ya llevan el precio recomendado.
 
 3. **Revisar y emitir.** Elige el tipo de factura, las fechas, el IVA, la retención de IRPF, el descuento, las condiciones de pago y las notas. Revisa el número y pulsa **Emitir**.
 
@@ -43,6 +43,8 @@ Tres pasos. Hasta el último, lo que tienes es un borrador y no consume número.
 <Screenshot src={createInvoice} alt="El paso 3 del asistente de facturas, con el número sugerido, el resumen de totales y el botón Emitir" caption="El paso 3 es el único que emite: hasta aquí todo sigue siendo un borrador." />
 
 El número del paso 3 es una sugerencia. Puedes cambiarlo una vez, al emitir, para que coincida con un formato que ya uses (`INV-0042`, `2026/0042`). Si queda por debajo del último número o deja un hueco, la app te avisa, pero no te bloquea.
+
+Si todavía tienes que decidir el precio, **Calcula tu tarifa** en la cabecera abre la [calculadora de precio de sesión](/es/apps/calculator/).
 
 También puedes empezar desde una reserva. Ábrela en la agenda y pulsa **Generar factura**. Usa el primer pago completado y los datos del cliente: una señal genera la factura por el total de la reserva con el saldo pendiente, y un pago completo genera una factura pagada. Antes tiene que haber un pago registrado.
 
