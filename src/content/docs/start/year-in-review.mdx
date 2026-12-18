@@ -1,0 +1,70 @@
+---
+title: "Year in Review"
+description: "Your year in Picstome as a vertical story: photos, favorites, clients and galleries, ready to download as an image or a video."
+help:
+  section: start.year-in-review
+  summary: Your year in Picstome as a story you can play, pause and download as an image or a video.
+  appRoutes: [year-in-review]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+
+<HelpMeta
+  section="start.year-in-review"
+  summary="Your year in Picstome as a story you can play, pause and download as an image or a video."
+  routes={['year-in-review']}
+/>
+
+**Year in Review** turns the real activity of your studio into a short vertical story in the 9:16 format. It is personal: only you can see it when you are signed in, and it is built from your current team's data.
+
+## What the story shows
+
+Slides appear only when they have something to say, so a new account gets a short story instead of a wall of zeroes.
+
+- **Cover** with your name, your studio and the date you joined Picstome.
+- **Month by month**: your most photogenic month with a 12-month bar chart.
+- **Photos uploaded** during the year, with a collage of your own images.
+- **Favorites**: the photos that won a heart during the year.
+- **Galleries delivered**: the galleries you shared with clients, with the total created and their names.
+- **A year of work**: new customers, photoshoots and bookings in a summary grid.
+- **Finale**: a summary poster with the year's key figures, your name and a thank-you message.
+
+Invoices, payments, contracts and money collected are never part of the story.
+
+## Where to find it
+
+Year in Review has no permanent sidebar entry. During December and the first week of January, a dismissible card appears on the right side of the dashboard and a dismissible banner shows at the top of the app. They only appear for accounts that uploaded photos and created galleries that year. Closing either one stores a cookie so it stays hidden for that year's campaign. After January 7 both disappear on their own. The page stays available at `/year-in-review` (and accepts `?year=2025` for earlier years).
+
+## Moving around the story
+
+The story starts playing on its own. You can pause it, jump to any slide with the progress bars, or tap the left and right sides of the frame to go back and forward.
+
+On a keyboard:
+
+- **←** and **→** move between slides.
+- **Space** plays or pauses the story.
+
+If your account is older than the current year, you can pick a previous year from the page (or add `?year=2025` to the address) to revisit it.
+
+## Downloading the story
+
+- **Download image** exports the slide you are looking at as a 1080 × 1920 PNG. On the finale this is the summary poster.
+- **Download video** records the whole story as a 1080 × 1920 video (MP4 when your browser supports it, WebM otherwise).
+
+The video is recorded in real time: a story of seven slides takes around 35 seconds. Keep the tab open while it records; you can cancel at any time. If your browser cannot record video, download the image instead.
+
+## Music
+
+The story plays a soft lofi background track, *I'm glad you are here with me* by [Loyalty Freak Music](https://loyaltyfreakmusic.com/music/lofi-ambient-songs/), released under CC0 (public domain). The track is trimmed to the length of the full story, fades out with the last slide and is included in the downloaded video. Use the speaker button to mute or unmute it in the player; browsers may wait for your first click before they allow sound.
+
+## How the numbers are counted
+
+Everything is scoped to your **current team** (switching teams shows the other studio) and to the calendar year you selected:
+
+- **Photos uploaded**: ready photos and videos created in the year.
+- **Favorites**: photos marked with a heart during the year, including older photos you favorite this year.
+- **Galleries delivered**: shared galleries created in the year, or all galleries created when none were shared; the subtitle adds the total created.
+- **New customers**: customer records created in the year.
+- **Photoshoots**: sessions dated in the year (or created in it when they have no date).
+- **Bookings**: bookings created in the year, excluding cancelled and expired ones.
+- **Member since**: the date your account was created.

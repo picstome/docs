@@ -1,0 +1,70 @@
+---
+title: "Resumen del año"
+description: "Tu año en Picstome como una historia vertical: fotos, favoritas, clientes y galerías, lista para descargar como imagen o vídeo."
+help:
+  section: start.year-in-review
+  summary: Tu año en Picstome como una historia que puedes reproducir, pausar y descargar como imagen o vídeo.
+  appRoutes: [year-in-review]
+---
+
+import HelpMeta from '@components/HelpMeta.astro';
+
+<HelpMeta
+  section="start.year-in-review"
+  summary="Tu año en Picstome como una historia que puedes reproducir, pausar y descargar como imagen o vídeo."
+  routes={['year-in-review']}
+/>
+
+**Resumen del año** convierte la actividad real de tu estudio en una historia vertical corta en formato 9:16. Es personal: solo tú puedes verla cuando has iniciado sesión y se construye con los datos de tu equipo actual.
+
+## Qué muestra la historia
+
+Las diapositivas aparecen solo cuando tienen algo que contar, así que una cuenta nueva recibe una historia corta en lugar de un muro de ceros.
+
+- **Portada** con tu nombre, tu estudio y la fecha en la que te diste de alta en Picstome.
+- **Mes a mes**: tu mes más fotogénico con un gráfico de barras de los 12 meses.
+- **Fotos subidas** durante el año, con un collage de tus propias imágenes.
+- **Favoritas**: las fotos que se ganaron un corazón durante el año.
+- **Galerías entregadas**: las galerías compartidas con tus clientes, con el total creado y sus nombres.
+- **Un año de trabajo**: clientes nuevos, sesiones de fotos y reservas en una cuadrícula resumen.
+- **Final**: un póster resumen con las cifras clave del año, tu nombre y un mensaje de agradecimiento.
+
+Las facturas, los pagos, los contratos y el dinero cobrado nunca forman parte de la historia.
+
+## Dónde encontrarlo
+
+Resumen del año no tiene entrada fija en el menú lateral. Durante diciembre y la primera semana de enero aparece una tarjeta que se puede cerrar a la derecha del panel y un banner que se puede cerrar en la parte superior de la aplicación. Solo aparecen en cuentas que subieron fotos y crearon galerías ese año. Al cerrar cualquiera de los dos se guarda una cookie para que no vuelva a aparecer en la campaña de ese año. Después del 7 de enero ambos desaparecen solos. La página sigue disponible en `/year-in-review` (y acepta `?year=2025` para años anteriores).
+
+## Moverte por la historia
+
+La historia empieza a reproducirse sola. Puedes pausarla, saltar a cualquier diapositiva con las barras de progreso o tocar los lados izquierdo y derecho del marco para retroceder y avanzar.
+
+Con el teclado:
+
+- **←** y **→** cambian de diapositiva.
+- **Espacio** reproduce o pausa la historia.
+
+Si tu cuenta es anterior al año actual, puedes elegir un año anterior desde la página (o añadir `?year=2025` a la dirección) para volver a verlo.
+
+## Descargar la historia
+
+- **Descargar imagen** exporta la diapositiva que estás viendo como un PNG de 1080 × 1920. En el final, es el póster resumen.
+- **Descargar vídeo** graba la historia completa como un vídeo de 1080 × 1920 (MP4 si tu navegador lo admite, WebM si no).
+
+El vídeo se graba en tiempo real: una historia de siete diapositivas tarda unos 35 segundos. Mantén la pestaña abierta mientras se graba; puedes cancelar cuando quieras. Si tu navegador no puede grabar vídeo, descarga la imagen.
+
+## Música
+
+La historia suena con una suave música lofi de fondo, *I'm glad you are here with me* de [Loyalty Freak Music](https://loyaltyfreakmusic.com/music/lofi-ambient-songs/), publicada bajo CC0 (dominio público). La pista está recortada a la duración de la historia completa, se desvanece con la última diapositiva y se incluye en el vídeo descargado. Usa el botón de la bocina para silenciarla o activarla en el reproductor; puede que el navegador espere a tu primer clic para permitir el sonido.
+
+## Cómo se cuentan las cifras
+
+Todo se limita a tu **equipo actual** (si cambias de equipo verás el otro estudio) y al año natural que hayas elegido:
+
+- **Fotos subidas**: fotos y vídeos listos creados en el año.
+- **Favoritas**: fotos marcadas con un corazón durante el año, incluidas fotos antiguas que marques este año.
+- **Galerías entregadas**: galerías compartidas creadas en el año, o todas las creadas si no se compartió ninguna; el subtítulo añade el total creado.
+- **Clientes nuevos**: fichas de cliente creadas en el año.
+- **Sesiones de fotos**: sesiones con fecha en el año (o creadas en él si no tienen fecha).
+- **Reservas**: reservas creadas en el año, sin contar las canceladas ni las caducadas.
+- **Miembro desde**: la fecha de creación de tu cuenta.

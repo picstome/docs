@@ -94,6 +94,7 @@ export default defineConfig({
             { label: 'Your first gallery', translations: { 'es-ES': 'Tu primera galería' }, slug: 'start/first-gallery' },
             { label: 'Plans and storage', translations: { 'es-ES': 'Planes y almacenamiento' }, slug: 'start/plans-and-storage' },
             { label: 'Signing in and your account', translations: { 'es-ES': 'Iniciar sesión y tu cuenta' }, slug: 'start/account' },
+            { label: 'Year in Review', translations: { 'es-ES': 'Resumen del año' }, slug: 'start/year-in-review' },
           ],
         },
         {
