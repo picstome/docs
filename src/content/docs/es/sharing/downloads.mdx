@@ -19,15 +19,22 @@ import screenshot from '@assets/screens/sharing-downloads-es.webp';
 import Screenshot from '@components/Screenshot.astro';
 
 {/* media:start */}
-<Screenshot src={screenshot} alt="El diálogo Compartir con el interruptor de descarga activo" caption="Las descargas son un interruptor: si está apagado, el cliente no tiene botón de descarga." />
+<Screenshot src={screenshot} alt="La pestaña Compartir de Gestionar con el interruptor de descarga activo" caption="Las descargas son un interruptor en Gestionar → Compartir: si está apagado, el cliente no tiene botón de descarga." />
 {/* media:end */}
 
-## Dos formas de descargar
+## Formas de descargar
 
 - **Una foto:** el botón de descarga del visor. El navegador recibe el archivo directamente.
 - **La galería entera:** la pestaña *Descargar* prepara un único ZIP y te da un enlace cuando está listo.
+- **Solo la selección activa:** filtra la galería por favoritos, personas, comentarios (o tu valoración con estrellas en tu panel) y abre la pestaña *Descargar*. En una galería compartida, el botón **Descargar** junto a los filtros activos abre esa misma pestaña. Picstome prepara un ZIP solo con las fotos visibles.
 
-Las dos respetan lo que permitiste al compartir: si las descargas están desactivadas para el cliente, no existe ninguna de las dos para él.
+Todas respetan lo que permitiste al compartir: si las descargas están desactivadas para el cliente, no existe ninguna de ellas para él.
+
+## Elegir qué descargar
+
+El botón *Descargar* de la barra principal abre la pestaña Descarga. Cuando hay filtros activos te pregunta si quieres **toda la galería** o **solo la selección filtrada (N fotos)**, mostrando qué filtros están aplicados.
+
+Debajo, **Descargas disponibles** lista los archivos activos con la etiqueta de sus filtros (por ejemplo *Favoritos*, *5 estrellas*, *Personas: Ana* o *Con comentarios*). Un archivo listo tiene un enlace de descarga directa, así puedes elegir una selección preparada antes sin volver a aplicar los filtros. Los clientes de una galería compartida nunca ven archivos que usen tu valoración interna con estrellas.
 
 ## Qué hay dentro del ZIP
 

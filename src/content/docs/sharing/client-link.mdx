@@ -1,9 +1,9 @@
 ---
 title: "The client link"
-description: "What your client sees when they open a shared gallery, why there is no account, and how to control the page from the Share dialog."
+description: "What your client sees when they open a shared gallery, why there is no account, and how to control the page from the Share tab in Manage."
 help:
   section: sharing.client-link
-  summary: One link per gallery. The client opens it without an account; every switch in the Share dialog changes what that page lets them do.
+  summary: One link per gallery. The client opens it without an account; every switch in Manage → Share changes what that page lets them do.
   appRoutes: [galleries.show, shares.show]
 ---
 
@@ -11,7 +11,7 @@ import HelpMeta from '@components/HelpMeta.astro';
 
 <HelpMeta
   section="sharing.client-link"
-  summary="One link per gallery. The client opens it without an account; every switch in the Share dialog changes what that page lets them do."
+  summary="One link per gallery. The client opens it without an account; every switch in Manage → Share changes what that page lets them do."
   routes={['galleries.show', 'shares.show']}
 />
 
@@ -26,6 +26,8 @@ import Screenshot from '@components/Screenshot.astro';
 
 Turning sharing on publishes the gallery to a link. It does not mean "the client can do everything": the other switches decide.
 
+Open **Manage → Share** from the **Share** button in the gallery header. The link is shown at the top of that tab whenever sharing is on, changes to the switches save automatically, and **Stop sharing** is at the bottom.
+
 | Switch | What it adds to the client page |
 | --- | --- |
 | Password | The client types it once to enter |
@@ -39,6 +41,8 @@ Turning sharing on publishes the gallery to a link. It does not mean "the client
 | Versions | The client can compare file versions |
 
 Every switch remembers your last choice for the next gallery. Passwords and the description are never remembered.
+
+The gallery password is visible in **Manage → Share** so you can read it again when a client forgets it. Galleries saved before this change keep working; set a new password once to make it visible.
 
 ## One link, always the same
 
@@ -58,6 +62,6 @@ If you link a customer to the gallery, the client gets a page listing **all** th
 
 ## Turning it off
 
-Disabling sharing makes the link invalid immediately. The gallery, the photos and the client's favorites stay in your panel; only the public page disappears. Re-enabling it reuses the same link.
+Disabling sharing from the **Stop sharing** button at the bottom of **Manage → Share** makes the link invalid immediately. The gallery, the photos and the client's favorites stay in your panel; only the public page disappears. Re-enabling it reuses the same link.
 
 Every switch is per gallery; only the boolean defaults are remembered for the next one.

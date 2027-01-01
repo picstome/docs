@@ -1,9 +1,9 @@
 ---
 title: "El enlace para tu cliente"
-description: "Qué ve tu cliente al abrir una galería compartida, por qué no hay cuenta y cómo se controla la página desde el diálogo Compartir."
+description: "Qué ve tu cliente al abrir una galería compartida, por qué no hay cuenta y cómo se controla la página desde la pestaña Compartir de Gestionar."
 help:
   section: sharing.client-link
-  summary: Un enlace por galería. El cliente lo abre sin cuenta; cada interruptor de Compartir cambia lo que puede hacer en esa página.
+  summary: Un enlace por galería. El cliente lo abre sin cuenta; cada interruptor de Gestionar → Compartir cambia lo que puede hacer en esa página.
   appRoutes: [galleries.show, shares.show]
 ---
 
@@ -11,7 +11,7 @@ import HelpMeta from '@components/HelpMeta.astro';
 
 <HelpMeta
   section="sharing.client-link"
-  summary="Un enlace por galería. El cliente lo abre sin cuenta; cada interruptor de Compartir cambia lo que puede hacer en esa página."
+  summary="Un enlace por galería. El cliente lo abre sin cuenta; cada interruptor de Gestionar → Compartir cambia lo que puede hacer en esa página."
   routes={['galleries.show', 'shares.show']}
 />
 
@@ -26,6 +26,8 @@ import Screenshot from '@components/Screenshot.astro';
 
 Activar el enlace publica la galería en una dirección. No significa "el cliente puede hacerlo todo": eso lo deciden los demás interruptores.
 
+Abre **Gestionar → Compartir** desde el botón **Compartir** de la cabecera de la galería. El enlace aparece arriba de esa pestaña siempre que está compartida, los interruptores se guardan automáticamente y **Dejar de compartir** está al final.
+
 | Interruptor | Qué añade a la página del cliente |
 | --- | --- |
 | Contraseña | El cliente la escribe una vez para entrar |
@@ -39,6 +41,8 @@ Activar el enlace publica la galería en una dirección. No significa "el client
 | Versiones | El cliente puede comparar versiones de archivo |
 
 Cada interruptor recuerda tu última elección para la siguiente galería. La contraseña y la descripción nunca se recuerdan.
+
+La contraseña de la galería se ve en **Gestionar → Compartir**, así puedes leerla de nuevo cuando se le olvide al cliente. Las galerías guardadas antes de este cambio siguen funcionando; pon una contraseña nueva una vez para que se vea.
 
 ## Un enlace, siempre el mismo
 
@@ -58,6 +62,6 @@ Si vinculas una ficha de cliente a la galería, el cliente tiene una página con
 
 ## Apagarlo
 
-Desactivar el enlace invalida la dirección al momento. La galería, las fotos y los favoritos del cliente siguen en tu panel; solo desaparece la página pública. Al volver a activarlo se reutiliza el mismo enlace.
+Desactivar el enlace con el botón **Dejar de compartir** al final de **Gestionar → Compartir** invalida la dirección al momento. La galería, las fotos y los favoritos del cliente siguen en tu panel; solo desaparece la página pública. Al volver a activarlo se reutiliza el mismo enlace.
 
 Todos los interruptores son por galería; solo los valores booleanos se recuerdan para la siguiente.

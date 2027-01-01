@@ -20,7 +20,7 @@ import screenshot from '@assets/screens/galleries-direct-upload-es.webp';
 import Screenshot from '@components/Screenshot.astro';
 
 {/* media:start */}
-<Screenshot src={screenshot} alt="El diálogo de conectar cámara con el host, el usuario y la contraseña de FTP y SFTP" caption="Copia estos datos en la cámara una vez; la galería se llena mientras disparas." />
+<Screenshot src={screenshot} alt="La pestaña Subida desde la cámara dentro de Gestionar con el host, el usuario y la contraseña de FTP y SFTP" caption="Copia estos datos en la cámara una vez; la galería se llena mientras disparas." />
 {/* media:end */}
 
 ## Por qué subir desde la cámara
@@ -33,7 +33,7 @@ Funciona con cualquier cámara o programa que pueda enviar archivos por **FTP o 
 
 <Steps>
 
-1. En *Galerías*, abre el diálogo de subida desde cámara y pulsa **Conectar cámara**. Picstome crea la cuenta FTP/SFTP y muestra el host, el usuario y la contraseña.
+1. En *Galerías*, pulsa **Conectar cámara**, o abre una galería, elige **Gestionar → Subida desde la cámara** y activa **Recibir fotos en esta galería**. Los ajustes se cargan ahí mismo: Picstome crea la cuenta FTP/SFTP y muestra el host, el usuario y la contraseña.
 
 2. Copia esos valores en la cámara o en la app de tethering. La carpeta de destino es el único dato que hay que conservar.
 
@@ -68,6 +68,6 @@ Algunos montajes de tethering borran la tarjeta después de una subida correcta.
 
 ## Cuando no funciona
 
-- **La foto nunca aparece:** comprueba que la cámara escribe en la carpeta de entrada y que la cuenta no está pausada. El diálogo muestra el último estado de conexión.
+- **La foto nunca aparece:** comprueba que la cámara escribe en la carpeta de entrada y que la cuenta no está pausada. La pestaña de subida desde la cámara muestra el último estado de conexión.
 - **La galería se llena de fotos movidas:** la cámara lo está enviando todo. Limita la transferencia en la cámara a las fotos que quieras entregar.
 - **Nombres duplicados:** el segundo archivo se convierte en una [versión](/es/galleries/file-versions/) del primero, no en una foto nueva.
