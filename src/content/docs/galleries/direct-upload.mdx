@@ -20,7 +20,7 @@ import screenshot from '@assets/screens/galleries-direct-upload.webp';
 import Screenshot from '@components/Screenshot.astro';
 
 {/* media:start */}
-<Screenshot src={screenshot} alt="The Connect camera dialog with the FTP and SFTP host, user and password" caption="Copy these values into the camera once; the gallery fills up as you shoot." />
+<Screenshot src={screenshot} alt="The Camera upload tab inside Manage with the FTP and SFTP host, user and password" caption="Copy these values into the camera once; the gallery fills up as you shoot." />
 {/* media:end */}
 
 ## Why upload from the camera
@@ -33,7 +33,7 @@ This works with any camera or app that can send files over **FTP or SFTP**. On a
 
 <Steps>
 
-1. In *Galleries*, open the camera upload dialog and press **Connect camera**. Picstome creates the FTP/SFTP account and shows the host, user and password.
+1. In *Galleries*, press **Connect camera**, or open a gallery, choose **Manage → Camera upload** and turn on **Receive photos in this gallery**. The settings load inline in the tab: Picstome creates the FTP/SFTP account and shows the host, user and password.
 
 2. Copy those values into the camera or the tethering app. The destination folder is the only path you need to keep.
 
@@ -68,6 +68,6 @@ Some tethering setups delete the card after a successful upload. That is why the
 
 ## When it does not work
 
-- **The photo never appears:** check that the camera writes to the inbox folder and that the account is not paused. The dialog shows the last connection state.
+- **The photo never appears:** check that the camera writes to the inbox folder and that the account is not paused. The camera upload tab shows the last connection state.
 - **The gallery fills with out-of-focus shots:** the camera is sending everything. Limit the transfer in the camera to the photos you want to deliver.
 - **Duplicate names:** the second file becomes a [version](/galleries/file-versions/) of the first, not a new photo.

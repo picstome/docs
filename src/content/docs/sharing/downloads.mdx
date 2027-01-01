@@ -19,15 +19,22 @@ import screenshot from '@assets/screens/sharing-downloads.webp';
 import Screenshot from '@components/Screenshot.astro';
 
 {/* media:start */}
-<Screenshot src={screenshot} alt="The Share dialog with the download switch enabled" caption="Downloads are a switch: when it is off, the client has no download button at all." />
+<Screenshot src={screenshot} alt="The Share tab in Manage with the download switch enabled" caption="Downloads are a switch in Manage → Share: when it is off, the client has no download button at all." />
 {/* media:end */}
 
-## Two ways to download
+## Ways to download
 
 - **One photo:** the download button in the viewer. The browser receives the file directly.
 - **The whole gallery:** the *Download* tab builds a single ZIP and gives you a link when it is ready.
+- **Only the active selection:** filter the gallery by favorites, people, comments (or your star rating in your panel) and open the *Download* tab. In a shared gallery, the **Download** button next to the active filters opens the same tab. Picstome builds a ZIP with only the photos currently visible.
 
-Both respect what you allowed in the sharing settings: if downloads are off for the client, neither exists for them.
+All of them respect what you allowed in the sharing settings: if downloads are off for the client, none of them exists for them.
+
+## Choosing what to download
+
+The *Download* button in the main toolbar opens the Download tab. When filters are active it asks whether you want the **whole gallery** or **only the filtered selection (N photos)**, showing which filters are applied.
+
+Below that, **Available downloads** lists the active archives with their filter label (for example *Favorites*, *5 stars*, *People: Ana*, or *With comments*). A ready archive has a direct download link, so you can choose a previously prepared selection without applying the filters again. Shared clients never see archives that use your internal star rating.
 
 ## What is inside the ZIP
 

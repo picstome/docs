@@ -20,10 +20,12 @@ import screenshot from '@assets/screens/sharing.webp';
 import Screenshot from '@components/Screenshot.astro';
 
 {/* media:start */}
-<Screenshot src={screenshot} alt="The Share gallery dialog with the watermark, download, selection, password, description and comments switches" caption="Each switch in the Share dialog controls one thing the client can do." />
+<Screenshot src={screenshot} alt="The Share tab inside Manage with the share link and the watermark, download, selection, password, description and comments switches" caption="Each switch in Manage → Share controls one thing the client can do." />
 {/* media:end */}
 
 Sharing is the moment the gallery becomes something a client can open. It is a single link, no account and no app, and the switches in the *Share* tab decide exactly what happens when somebody clicks it.
+
+Press **Share** in the gallery header to open **Manage → Share**, even when the gallery is already shared. Before the gallery is shared, configure the options and press **Share gallery** to create the link. Once it is shared, every switch saves automatically and the link stays at the top of the tab; **Stop sharing** is at the bottom. Options that need a value (password, description or selection limit) ask for it before they are applied. The same Manage view also holds **Gallery** (name, photoshoot, expiry, cover and portfolio visibility) and **Camera upload**; the gallery details and switches save automatically too.
 
 ## The pieces
 
